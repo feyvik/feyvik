@@ -54,7 +54,7 @@ const timelineData = [
 
 export default function CareerTimeline() {
   return (
-    <div className="min-h-screen py-16 px-6">
+    <div className="min-h-screen py-16 px-6 bg-[var(--bg-alt)]">
       <div className="text-center mb-20">
         <h2 className="text-5xl dark:text-light">Career Timeline</h2>
       </div>
@@ -68,9 +68,9 @@ export default function CareerTimeline() {
           {timelineData.map((item, index) => (
             <div key={index} className="relative">
               <div className="md:hidden flex items-start gap-5">
-                <div className="flex-shrink-0 mt-1.5 w-3.5 h-3.5 rounded-full bg-[#3D5AFE] z-10 ml-[10.25px]" />
+                <div className="flex-shrink-0 mt-1.5 w-3.5 h-3.5 rounded-full bg-primary z-10 ml-[10.25px]" />
                 <div className="flex-1 pl-2">
-                  <p className="text-xl text-[#3D5AFE] mb-1 font-semibold">
+                  <p className="text-xl text-[var(--primary-ink)] mb-1 font-semibold">
                     {item.startYear} - {item.endYear}
                   </p>
                   <h3 className="text-lg mb-2 dark:text-light">{item.title}</h3>
@@ -79,15 +79,15 @@ export default function CareerTimeline() {
               </div>
 
               <div className="hidden md:grid grid-cols-2 gap-x-12 items-start">
-                <div className="absolute left-1/2 top-1.5 w-3.5 h-3.5 rounded-full bg-[#3D5AFE] -translate-x-1/2 z-10" />
+                <div className="absolute left-1/2 top-1.5 w-3.5 h-3.5 rounded-full bg-primary -translate-x-1/2 z-10" />
 
                 {item.side === "left" ? (
                   <>
                     <div className="text-right pr-8">
-                      <p className="text-2xl text-[#3D5AFE] mb-3 font-semibold">
+                      <p className="text-2xl text-[var(--accent-ink)] mb-3 font-semibold">
                         {item.startYear} - {item.endYear}
                       </p>
-                      <h3 className="text-xl mb-3 dark:text-light">
+                      <h3 className="text-xl mb-3 text-[var(--primary-ink)]">
                         {item.title}
                       </h3>
                       <p className="leading-relaxed">{item.description}</p>
@@ -98,10 +98,10 @@ export default function CareerTimeline() {
                   <>
                     <div />
                     <div className="pl-8">
-                      <p className="text-2xl text-[#3D5AFE] mb-3 font-semibold">
+                      <p className="text-2xl text-[var(--accent-ink)] mb-3 font-semibold">
                         {item.startYear} - {item.endYear}
                       </p>
-                      <h3 className="text-xl mb-3 dark:text-light">
+                      <h3 className="text-xl mb-3 text-[var(--primary-ink)]">
                         {item.title}
                       </h3>
                       <p className="leading-relaxed">{item.description}</p>

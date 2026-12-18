@@ -8,7 +8,7 @@ import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import AvatarTag from "./AvatarTag";
 import avatarImg from "../assets/KELV2726.jpg";
 
-const STACK = ["Angular","TypeScript","JavaScript","Tailwind CSS","Bootstrap","React","HTML5","CSS3","Affinity by Canva"];
+const STACK = ["React","Angular","TypeScript","JavaScript","Tailwind CSS","Bootstrap","HTML5","CSS3","Affinity by Canva"];
 
 const ProjectWrapper = styled.section`
   padding: 7rem 6vw;
@@ -16,7 +16,7 @@ const ProjectWrapper = styled.section`
 
   .section-header {
     max-width: 1100px;
-    margin: 0 auto 3.5rem;
+    margin: 0 auto 3rem;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -25,111 +25,129 @@ const ProjectWrapper = styled.section`
 
     .left {
       .tag {
-        font-family: "JetBrains Mono", monospace;
+        font-family: var(--font-mono);
         font-size: 0.7rem;
         font-weight: 500;
-        color: var(--accent);
+        color: var(--primary-ink);
         letter-spacing: 0.05em;
         margin-bottom: 0.75rem;
         display: block;
       }
       h2 {
         margin: 0;
-        em { font-style: italic; color: var(--accent); }
+        em { font-style: italic; color: var(--primary-title); &::after { display: none; } }
       }
     }
 
     .view-all {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 0.78rem;
+      gap: 8px;
+      padding: 0.7rem 1.2rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 999px;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--text-3);
+      color: var(--text);
       text-decoration: none;
-      letter-spacing: 0.04em;
       white-space: nowrap;
-      transition: color 0.2s ease, gap 0.2s ease;
+      transition: border-color 0.2s ease, color 0.2s ease, gap 0.2s ease;
 
       &:hover {
-        color: var(--accent) !important;
-        gap: 11px;
+        border-color: var(--primary);
+        color: var(--primary-ink) !important;
+        gap: 12px;
       }
     }
   }
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem 1.75rem;
     max-width: 1100px;
     margin: 0 auto;
+
+    @media (max-width: 960px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (max-width: 600px) {
+      grid-template-columns: 1fr;
+    }
   }
 
-  .card {
-    position: relative;
+  .project {
+    display: block;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .project__img {
     border-radius: 12px;
     overflow: hidden;
     aspect-ratio: 4 / 3;
-    background: var(--bg-3);
-    cursor: pointer;
+    background: var(--bg-alt);
     border: 1px solid var(--border);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.5s ease;
+      object-position: top;
+      transition: transform 0.6s ease;
     }
+  }
 
-    .overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%);
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      opacity: 0;
-      transition: opacity 0.3s ease;
+  .project__meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .project__num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-ink);
+    margin-right: 0.6rem;
+  }
+
+  .project__title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: color 0.2s ease;
+  }
+
+  .project__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary-ink);
+    white-space: nowrap;
+    transition: gap 0.2s ease;
+  }
+
+  .project:hover {
+    .project__img {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
     }
-
-    .card-title {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #fff;
-      margin-bottom: 0.5rem;
-    }
-
-    .card-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: rgba(255,255,255,0.6);
-      background: none;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      transform: translateY(6px);
-      opacity: 0;
-      transition: all 0.25s ease 0.04s;
-
-      &:hover { color: #fff !important; }
-    }
-
-    &:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.14);
-
-      img { transform: scale(1.04); }
-      .overlay { opacity: 1; }
-      .card-cta { opacity: 1; transform: translateY(0); }
-    }
+    .project__img img { transform: scale(1.04); }
+    .project__title { color: var(--primary-ink); }
+    .project__cta { gap: 8px; }
   }
 
   .tech-section {
@@ -143,7 +161,7 @@ const ProjectWrapper = styled.section`
     flex-wrap: wrap;
 
     .tech-label {
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-mono);
       font-size: 0.68rem;
       font-weight: 500;
       color: var(--text-3);
@@ -164,12 +182,12 @@ const ProjectWrapper = styled.section`
       border-radius: 4px;
       border: 1px solid var(--border);
       color: var(--text-2);
-      background: var(--surface);
+      background: var(--bg-alt);
       transition: border-color 0.2s ease, color 0.2s ease;
 
       &:hover {
-        border-color: var(--accent);
-        color: var(--accent);
+        border-color: var(--primary-ink);
+        color: var(--primary-ink);
       }
     }
   }
@@ -204,22 +222,31 @@ const HomeProject = ({ projectRef, projectNumber }: SectionsProps) => {
           </div>
           {projectNumber && projectNumber < ProjectImage.length && (
             <Link to="/work" className="view-all">
-              View all <ArrowRight size={13} />
+              View all {ProjectImage.length} projects <ArrowRight size={14} />
             </Link>
           )}
         </div>
 
         <div className="grid">
-          {ProjectImage.slice(0, projectNumber).map((image: Image) => (
-            <div key={image.id} className="card">
-              <img src={image.image} alt={image.name} loading="lazy" />
-              <div className="overlay">
-                <p className="card-title">{image.name}</p>
-                <button type="button" className="card-cta" onClick={() => handleSubmit(image)}>
-                  View project <FeatherIcon icon="arrow-right" size={12} />
-                </button>
+          {ProjectImage.slice(0, projectNumber).map((image: Image, i: number) => (
+            <button
+              key={image.id}
+              type="button"
+              className="project"
+              onClick={() => handleSubmit(image)}>
+              <div className="project__img">
+                <img src={image.image} alt={image.name} loading="lazy" />
               </div>
-            </div>
+              <div className="project__meta">
+                <span>
+                  <span className="project__num">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="project__title">{image.name}</span>
+                </span>
+                <span className="project__cta">
+                  View <ArrowRight size={13} />
+                </span>
+              </div>
+            </button>
           ))}
         </div>
 
@@ -256,7 +283,7 @@ const ModalOverlay = styled.div`
 `;
 
 const ModalBox = styled.div`
-  background: var(--bg-2);
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: 14px;
   overflow: hidden;
@@ -299,7 +326,7 @@ const ModalBox = styled.div`
 
     h5 {
       font-size: 1.25rem;
-      font-family: "Cormorant Garamond", serif;
+      font-family: var(--font-heading);
       margin-bottom: 0.6rem;
     }
 
@@ -321,20 +348,20 @@ const ModalBox = styled.div`
         justify-content: center;
         gap: 6px;
         padding: 0.75rem;
-        background: var(--accent);
-        color: #fff;
+        background: var(--primary);
+        color: var(--on-primary);
         border-radius: 6px;
         font-size: 0.82rem;
         font-weight: 600;
         text-decoration: none;
         transition: background 0.2s ease;
 
-        &:hover { background: #5570ff !important; color: #fff !important; }
+        &:hover { background: var(--primary-hover) !important; color: var(--on-primary) !important; }
       }
 
       button.btn-close {
         padding: 0.75rem 1.25rem;
-        background: var(--surface);
+        background: var(--bg-alt);
         color: var(--text-2);
         border: 1px solid var(--border);
         border-radius: 6px;
@@ -342,7 +369,7 @@ const ModalBox = styled.div`
         cursor: pointer;
         transition: border-color 0.2s ease;
 
-        &:hover { border-color: var(--accent); }
+        &:hover { border-color: var(--primary-ink); }
       }
     }
   }

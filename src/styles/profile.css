@@ -1,0 +1,186 @@
+/* ═════════════════════════ Profile page: lower sections ═════════════════════════
+   Teal (primary) for links, black (secondary) for the community band,
+   gold (accent) for labels and dates. Tokens live in src/index.css.
+   ─────────────────────────────────────────────────────────────── */
+
+.pf-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 1rem;
+}
+
+.pf-head {
+  margin-bottom: 3rem;
+}
+.pf-head--split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 4rem;
+  align-items: end;
+}
+.pf-head__note {
+  max-width: 440px;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-top: 1rem;
+}
+
+/* ───────── Community (black band) ───────── */
+.pf-community {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  --text: var(--on-secondary);
+  --text-2: rgba(245, 243, 238, 0.68);
+  --border: rgba(255, 255, 255, 0.12);
+  --accent-ink: var(--accent);
+  --primary-ink: #3fd0d9;
+}
+.dark .pf-community {
+  background: #050505;
+  border-block: 1px solid var(--border);
+}
+.pf-community__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 4rem;
+}
+.pf-give {
+  padding: 2rem 0;
+  border-top: 1px solid var(--border);
+}
+.pf-give h3 {
+  font-size: 1.35rem;
+}
+.pf-give__period {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+.pf-give__org {
+  margin-top: 0.25rem;
+  font-weight: 600;
+  color: var(--primary-ink);
+}
+.pf-give__desc {
+  margin-top: 1rem;
+  color: var(--text-2);
+  line-height: 1.7;
+}
+
+/* ───────── Certificates ───────── */
+.pf-certs {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 4rem;
+  align-items: start;
+}
+.pf-certs__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1.5px solid var(--text);
+}
+.pf-certs__list a {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--text);
+  text-decoration: none;
+}
+.pf-certs__title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+.pf-certs__meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+.pf-certs__verify {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary-ink);
+  transition: gap 0.2s ease;
+}
+.pf-certs__list a:hover .pf-certs__title {
+  color: var(--primary-ink);
+}
+.pf-certs__list a:hover .pf-certs__verify {
+  gap: 0.55rem;
+}
+
+/* ───────── Company logos ───────── */
+.pf-logos {
+  padding: 3.5rem 0 4.5rem;
+  background: var(--bg-alt);
+}
+.pf-logos__row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+.pf-logos__row li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.pf-logos__row img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.75;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+.pf-logos__row li:hover img {
+  filter: none;
+  opacity: 1;
+}
+
+/* ───────── Responsive ───────── */
+@media (max-width: 900px) {
+  .pf-certs,
+  .pf-head--split,
+  .pf-community__grid {
+    grid-template-columns: 1fr;
+  }
+  .pf-certs {
+    gap: 2.5rem;
+  }
+  .pf-logos__row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .pf-certs__list a {
+    grid-template-columns: 1fr auto;
+  }
+  .pf-certs__meta {
+    grid-row: 2;
+  }
+  .pf-logos__row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

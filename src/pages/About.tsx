@@ -2,7 +2,6 @@
 
 import AboutHero from "../components/AboutHero";
 import CareerTimeline from "../components/CareerTimeline";
-import ImageCarousel from "../components/ImageCarousel";
 import ProfileExtras from "../components/ProfileExtras";
 
 export default function About() {
@@ -11,7 +10,6 @@ export default function About() {
       <AboutHero />
       <CareerTimeline />
       <ProfileExtras />
-      <ImageCarousel />
     </div>
   );
 }

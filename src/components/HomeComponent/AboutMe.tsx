@@ -4,148 +4,167 @@ import styled from "styled-components";
 import { Link } from "react-router";
 import { ArrowRight } from "feather-icons-react";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
-import AvatarTag from "../AvatarTag";
-import img from "../../assets/IMG.jpg";
+import img from "../../assets/photos/about-portrait.jpg";
 
 const AboutWrapper = styled.section`
-  padding: 7rem 6vw;
-  background: var(--bg-2);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-
-  .section-tag {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
-    font-weight: 500;
-    color: var(--accent);
-    letter-spacing: 0.05em;
-    margin-bottom: 0.75rem;
-    display: block;
-  }
+  padding: clamp(5rem, 10vw, 8rem) 6vw;
 
   .about-grid {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 6vw;
-    align-items: start;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(3rem, 6vw, 5.5rem);
+    align-items: center;
     max-width: 1100px;
     margin: 0 auto;
 
-    @media (max-width: 768px) {
+    @media (max-width: 860px) {
       grid-template-columns: 1fr;
-      gap: 3rem;
     }
   }
 
-  .left {
-    position: sticky;
-    top: 100px;
+  /* portrait on a solid black block */
+  .portrait {
+    position: relative;
+    margin: 0 18px 18px 0;
 
-    @media (max-width: 768px) {
-      position: static;
+    @media (max-width: 860px) {
+      max-width: 380px;
     }
 
-    h2 {
-      margin-bottom: 1.25rem;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 18px -18px -18px 18px;
+      background: var(--secondary);
+      border-radius: 14px;
 
-      em {
-        font-style: italic;
-        color: var(--accent);
+      .dark & {
+        background: var(--primary);
       }
     }
 
-    .read-link {
-      display: inline-flex;
+    img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 50% 38%;
+      border-radius: 14px;
+    }
+
+    .badge {
+      position: absolute;
+      left: -14px;
+      bottom: 28px;
+      display: flex;
       align-items: center;
-      gap: 7px;
-      font-size: 0.8rem;
+      gap: 0.6rem;
+      padding: 0.7rem 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      font-size: 0.78rem;
       font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-      letter-spacing: 0.04em;
-      transition: gap 0.2s ease;
+      color: var(--text);
 
-      &:hover {
-        gap: 11px;
-        color: var(--accent) !important;
+      span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--primary);
       }
     }
   }
 
-  .right {
-    p {
-      font-size: 1rem;
-      line-height: 1.8;
-      color: var(--text-2);
-      margin-bottom: 1.25rem;
+  .section-tag {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--accent-ink);
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    margin-bottom: 1.75rem;
+
+    em {
+      color: var(--primary-title);
+
+      &::after {
+        display: none;
+      }
     }
+  }
+
+  p {
+    font-size: 1.02rem;
+    line-height: 1.8;
+    color: var(--text-2);
+  }
+
+  p + p {
+    margin-top: 1.1rem;
   }
 
   .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-top: 2rem;
+    margin-top: 2.25rem;
+    border-top: 1.5px solid var(--text);
 
     @media (max-width: 480px) {
       grid-template-columns: 1fr;
     }
 
     .stat {
-      background: var(--bg-2);
-      padding: 1.5rem 1.25rem;
-      transition: background 0.2s ease;
+      padding: 1.1rem 1rem 0 0;
 
-      &:hover {
-        background: var(--surface);
+      & + .stat {
+        padding-left: 1rem;
+        border-left: 1px solid var(--border);
+
+        @media (max-width: 480px) {
+          padding-left: 0;
+          border-left: 0;
+        }
       }
 
       .num {
-        font-family: "Cormorant Garamond", serif;
-        font-size: 2.2rem;
+        font-family: var(--font-heading);
+        font-size: 1.75rem;
         font-weight: 700;
-        color: var(--accent);
-        line-height: 1;
-        margin-bottom: 0.4rem;
+        line-height: 1.1;
+        color: var(--text);
       }
 
       .lbl {
-        font-size: 0.75rem;
+        margin-top: 0.3rem;
+        font-size: 0.78rem;
         color: var(--text-3);
-        line-height: 1.4;
       }
     }
   }
 
-  .skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.5rem;
+  .read-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2.25rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--primary-ink);
+    text-decoration: none;
+    transition: gap 0.2s ease;
 
-    span {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      padding: 0.35rem 0.875rem;
-      border-radius: 4px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-2);
-      transition: border-color 0.2s ease, color 0.2s ease;
-
-      &:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
+    &:hover {
+      gap: 12px;
+      color: var(--primary-ink) !important;
     }
   }
 `;
-
-const SKILLS = ["Angular", "TypeScript", "JavaScript", "Tailwind CSS", "Bootstrap", "React (learning)", "Figma", "Brand Design"];
 
 type SectionsProps = {
   aboutRef: React.RefObject<HTMLDivElement | null>;
@@ -158,40 +177,44 @@ const AboutMe = ({ aboutRef }: SectionsProps) => {
     <AboutWrapper ref={aboutRef}>
       <div ref={animRef} className="animate-on-scroll">
         <div className="about-grid">
-          <div className="left">
-            <AvatarTag src={img} tag="// about_me" className="mb-5" />
-            <h2>
-              Building with <br />
-              purpose & <em>craft.</em>
-            </h2>
-            <Link to="/profile" className="read-link">
-              Full profile <ArrowRight size={14} />
-            </Link>
-          </div>
+          <figure className="portrait">
+            <img src={img} alt="Favour Vivian" loading="lazy" />
+            <figcaption className="badge">
+              <span aria-hidden="true" />
+              Founder, FLE Tribe
+            </figcaption>
+          </figure>
 
-          <div className="right">
+          <div>
+            <span className="section-tag">// about_me</span>
+            <h2>
+              I build interfaces that work - and <br />
+              <em>looks the part.</em>
+            </h2>
+
             <p>
-              Frontend developer with a strong focus on Angular, TypeScript, and
-              Tailwind CSS — building responsive, well-structured web applications
-              that are clean under the hood and polished on the surface. I also
-              work with Bootstrap and vanilla JavaScript for flexible,
-              cross-project solutions.
+              Frontend developer with a strong focus on React, Angular,
+              TypeScript, and Tailwind CSS — building responsive,
+              well-structured web applications that are clean under the hood
+              and polished on the surface. I also work with Bootstrap and
+              vanilla JavaScript for flexible, cross-project solutions.
             </p>
             <p>
-              Beyond code, I'm actively learning brand design — exploring how
-              visual identity, typography, and layout decisions shape how people
-              experience a product. Currently growing my React skills to round
-              out a full modern frontend stack.
+              Beyond code, I'm actively learning logo design and brand strategy
+              — exploring how visual identity, typography, and layout decisions
+              shape how people experience a product. I'm also learning how to
+              become an AI influencer, sharing what I discover about AI along
+              the way.
             </p>
 
             <div className="stats">
               <div className="stat">
-                <div className="num">5+</div>
-                <div className="lbl">Frameworks & Libraries</div>
-              </div>
-              <div className="stat">
                 <div className="num">Angular</div>
                 <div className="lbl">Primary Framework</div>
+              </div>
+              <div className="stat">
+                <div className="num">React</div>
+                <div className="lbl">Secondary Framework</div>
               </div>
               <div className="stat">
                 <div className="num">∞</div>
@@ -199,9 +222,9 @@ const AboutMe = ({ aboutRef }: SectionsProps) => {
               </div>
             </div>
 
-            <div className="skills">
-              {SKILLS.map((s) => <span key={s}>{s}</span>)}
-            </div>
+            <Link to="/profile" className="read-link">
+              Read my full profile <ArrowRight size={15} />
+            </Link>
           </div>
         </div>
       </div>

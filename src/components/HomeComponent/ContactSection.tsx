@@ -1,68 +1,88 @@
 /** @format */
 
-import styled from "styled-components";
-import { Mail } from "feather-icons-react";
+import FeatherIcon from "feather-icons-react";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
-import AvatarTag from "../AvatarTag";
+import { EMAIL, SOCIALS } from "../../data/profile";
 import img from "../../assets/IMG_1.jpg";
 
 type SectionsProps = {
   contactRef: React.RefObject<HTMLDivElement | null>;
 };
 
-const ContactWrapper = styled.div`
-  background: "linear-gradient(135deg, rgba(45,27,105,0.06) 0%, rgba(61,90,254,0.06) 50%, rgba(39,151,250,0.05) 100%)";
-
-  @media (max-width: 640px) {
-    .contact_text {
-      text-align: center;
-    }
-    .contact_email {
-      text-align: center;
-    }
-
-    .contact_icon {
-      margin: 10px auto;
-    }
-  }
-`;
+const OPTIONS = [
+  {
+    icon: "code",
+    title: "Hire me",
+    text: "React & Angular roles, contracts and builds",
+    subject: "Let's work together",
+  },
+  {
+    icon: "cpu",
+    title: "AI content collabs",
+    text: "Partnerships and content as I grow as an AI creator",
+    subject: "AI content collaboration",
+  },
+  {
+    icon: "mic",
+    title: "Teach or speak",
+    text: "Workshops, mentorship and community events",
+    subject: "Workshop / speaking request",
+  },
+] as const;
 
 export default function ContactSection({ contactRef }: SectionsProps) {
   const animRef = useScrollAnimation();
 
   return (
-    <ContactWrapper ref={contactRef} className="py-24 px-6">
-      <div className="max-w-5xl mx-auto">
-        <div ref={animRef} className="animate-on-scroll">
-          <div className="text-center mb-16">
-            <div className="flex justify-center mb-4">
-              <AvatarTag src={img} tag="// get_in_touch" />
+    <section ref={contactRef} className="section contact">
+      <div ref={animRef} className="container-x animate-on-scroll contact__grid">
+        <div className="contact__intro">
+          <span className="eyebrow">Get in touch</span>
+          <h2>
+            Let's build <em>what's next.</em>
+          </h2>
+          <p className="lead">
+            Tell me about your team, what you need and your timeline. Whether
+            it's a product, a collaboration or a classroom — I'd love to hear from you.
+          </p>
+
+          <div className="contact__person">
+            <img src={img} alt="" />
+            <div>
+              <p className="contact__small">Or email me directly</p>
+              <a className="contact__email" href={`mailto:${EMAIL}`}>
+                {EMAIL}
+              </a>
             </div>
-            <h2 className="mb-4 leading-tight dark:text-light">
-              Let's create impact together
-            </h2>
-            <div className="w-12 h-1 rounded-full bg-[#3D5AFE] mx-auto" />
           </div>
 
-          <div>
-            <p className="text-xl leading-relaxed mb-10 contact_text">
-              Whether you're looking for a brand designer, frontend developer,
-              or collaborator — I'd love to hear from you.
-            </p>
-
-            <a
-              href="mailto:vivianemma97@gmail.com"
-              className="block sm:inline-flex items-center gap-5 group space-y-4 contact_email">
-              <div className="w-16 h-16 rounded-full bg-[#3D5AFE] flex items-center justify-center flex-shrink-0 shadow-lg group-hover:bg-[#2D1B69] transition-colors duration-300 contact_icon">
-                <Mail size={24} className="text-light" />
-              </div>
-              <span className="text-xl font-medium text-gray-800 dark:text-white group-hover:text-[#3D5AFE] transition-colors duration-200">
-                vivianemma97@gmail.com
-              </span>
-            </a>
+          <div className="contact__socials">
+            {SOCIALS.slice(0, 4).map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="chip">
+                {s.label}
+              </a>
+            ))}
           </div>
         </div>
+
+        <div className="contact__options">
+          {OPTIONS.map((o) => (
+            <a
+              key={o.title}
+              className="card card-hover contact-option"
+              href={`mailto:${EMAIL}?subject=${encodeURIComponent(o.subject)}`}>
+              <span className="service__icon">
+                <FeatherIcon icon={o.icon} size={20} />
+              </span>
+              <span className="contact-option__text">
+                <strong>{o.title}</strong>
+                <span>{o.text}</span>
+              </span>
+              <FeatherIcon icon="arrow-up-right" size={18} className="contact-option__arrow" />
+            </a>
+          ))}
+        </div>
       </div>
-    </ContactWrapper>
+    </section>
   );
 }
