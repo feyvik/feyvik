@@ -5,6 +5,8 @@ import Hero from "../components/HomeComponent/Hero";
 import AboutMe from "../components/HomeComponent/AboutMe";
 import Services from "../components/HomeComponent/Services";
 import HomeProject from "../components/HomeProject";
+import BrandWork from "../components/HomeComponent/BrandWork";
+// import AiContent from "../components/HomeComponent/AiContent";
 import Learning from "../components/HomeComponent/Learning";
 import ContactSection from "../components/HomeComponent/ContactSection";
 
@@ -40,6 +42,8 @@ const Home = ({ aboutRef, projectRef, contactRef }: SectionsProps) => {
       <AboutMe aboutRef={aboutRef} />
       <Services />
       <HomeProject projectRef={projectRef} projectNumber={3} />
+      <BrandWork />
+      {/* <AiContent /> */}
       <Learning />
       <ContactSection contactRef={contactRef} />
     </main>

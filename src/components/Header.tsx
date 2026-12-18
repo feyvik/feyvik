@@ -76,6 +76,11 @@ const Header = ({ aboutRef, projectRef, contactRef }: HeaderProps) => {
         </NavLink>
       </li>
       <li>
+        <NavLink to="/brand" onClick={() => setMenuOpen(false)}>
+          Brand
+        </NavLink>
+      </li>
+      <li>
         <NavLink to="/profile" onClick={() => setMenuOpen(false)}>
           Profile
         </NavLink>
