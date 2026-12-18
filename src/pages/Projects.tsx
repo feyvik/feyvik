@@ -4,7 +4,7 @@ import HomeProject from "../components/HomeProject";
 import PageHero from "../components/PageHero";
 
 const Projects = () => (
-  <main>
+  <main id="main">
     <PageHero
       eyebrow="Engineering work"
       title={

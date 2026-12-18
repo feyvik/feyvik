@@ -1,11 +1,13 @@
 /** @format */
-import { useRef, useEffect } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Home from "./pages/Home";
-import Projects from "./pages/Projects";
 import Footer from "./components/Footer";
-import About from "./pages/About";
+
+// Inner pages load only when someone visits them.
+const About = lazy(() => import("./pages/About"));
+const Projects = lazy(() => import("./pages/Projects"));
 
 function ScrollToTop() {
   const { pathname, state } = useLocation();
@@ -25,27 +27,32 @@ function App() {
 
   return (
     <div className="min-h-screen">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <ScrollToTop />
       <Header
         aboutRef={aboutRef}
         projectRef={projectRef}
         contactRef={contactRef}
       />
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <Home
-              aboutRef={aboutRef}
-              projectRef={projectRef}
-              contactRef={contactRef}
-            />
-          }
-        />
-        <Route path="/profile" element={<About />} />
-        <Route path="/work" element={<Projects />} />
-        <Route path="/design" element={<Navigate to="/work" replace />} />
-      </Routes>
+      <Suspense fallback={null}>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Home
+                aboutRef={aboutRef}
+                projectRef={projectRef}
+                contactRef={contactRef}
+              />
+            }
+          />
+          <Route path="/profile" element={<About />} />
+          <Route path="/work" element={<Projects />} />
+          <Route path="/design" element={<Navigate to="/work" replace />} />
+        </Routes>
+      </Suspense>
       <Footer />
     </div>
   );

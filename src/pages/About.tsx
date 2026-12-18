@@ -6,10 +6,10 @@ import ProfileExtras from "../components/ProfileExtras";
 
 export default function About() {
   return (
-    <div>
+    <main id="main">
       <AboutHero />
       <CareerTimeline />
       <ProfileExtras />
-    </div>
+    </main>
   );
 }

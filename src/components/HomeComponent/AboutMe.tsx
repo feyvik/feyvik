@@ -4,7 +4,7 @@ import styled from "styled-components";
 import { Link } from "react-router";
 import { ArrowRight } from "feather-icons-react";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
-import img from "../../assets/photos/about-portrait.jpg";
+import img from "../../assets/web/about-portrait.jpg";
 
 const AboutWrapper = styled.section`
   padding: clamp(5rem, 10vw, 8rem) 6vw;
@@ -195,9 +195,9 @@ const AboutMe = ({ aboutRef }: SectionsProps) => {
             <p>
               Frontend developer with a strong focus on React, Angular,
               TypeScript, and Tailwind CSS — building responsive,
-              well-structured web applications that are clean under the hood
-              and polished on the surface. I also work with Bootstrap and
-              vanilla JavaScript for flexible, cross-project solutions.
+              well-structured web applications that are clean under the hood and
+              polished on the surface. I also work with Bootstrap and vanilla
+              JavaScript for flexible, cross-project solutions.
             </p>
             <p>
               Beyond code, I'm actively learning logo design and brand strategy

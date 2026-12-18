@@ -17,14 +17,11 @@ type Section = "about" | "projects" | "contact";
 const Header = ({ aboutRef, projectRef, contactRef }: HeaderProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  // index.html already applies the saved theme before React loads
+  const [isDark, setIsDark] = useState(() =>
+    document.documentElement.classList.contains("dark"),
+  );
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const dark = localStorage.getItem("theme") === "dark";
-    setIsDark(dark);
-    document.documentElement.classList.toggle("dark", dark);
-  }, []);
 
   const toggleTheme = () => {
     const next = !isDark;
@@ -49,14 +46,20 @@ const Header = ({ aboutRef, projectRef, contactRef }: HeaderProps) => {
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 24);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    if (menuOpen) document.body.setAttribute("data-scroll-locked", "");
-    else document.body.removeAttribute("data-scroll-locked");
-    return () => document.body.removeAttribute("data-scroll-locked");
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) =>
+      e.key === "Escape" && setMenuOpen(false);
+    document.body.setAttribute("data-scroll-locked", "");
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.removeAttribute("data-scroll-locked");
+      window.removeEventListener("keydown", onKey);
+    };
   }, [menuOpen]);
 
   const links = (
@@ -99,18 +102,24 @@ const Header = ({ aboutRef, projectRef, contactRef }: HeaderProps) => {
             <button
               className="icon-btn"
               onClick={toggleTheme}
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}>
+              aria-label={
+                isDark ? "Switch to light mode" : "Switch to dark mode"
+              }
+            >
               <FeatherIcon icon={isDark ? "sun" : "moon"} size={16} />
             </button>
             <button
               className="btn btn-primary btn-sm site-header__cta"
-              onClick={() => goTo("contact")}>
+              onClick={() => goTo("contact")}
+            >
               Work with me
             </button>
             <button
               className="icon-btn site-header__menu"
               onClick={() => setMenuOpen(true)}
-              aria-label="Open menu">
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+            >
               <FeatherIcon icon="menu" size={18} />
             </button>
           </div>
@@ -125,13 +134,16 @@ const Header = ({ aboutRef, projectRef, contactRef }: HeaderProps) => {
         className={`drawer ${menuOpen ? "is-open" : ""}`}
         role="dialog"
         aria-modal="true"
-        aria-label="Menu">
+        aria-label="Menu"
+        inert={!menuOpen}
+      >
         <div className="drawer__top">
-          <img src={isDark ? logoWhite : logoBlack} alt="Feyvik" />
+          <img src={isDark ? logoWhite : logoBlack} alt="" />
           <button
             className="icon-btn"
             onClick={() => setMenuOpen(false)}
-            aria-label="Close menu">
+            aria-label="Close menu"
+          >
             <FeatherIcon icon="x" size={18} />
           </button>
         </div>
@@ -139,7 +151,8 @@ const Header = ({ aboutRef, projectRef, contactRef }: HeaderProps) => {
         <button
           className="btn btn-primary"
           style={{ width: "100%" }}
-          onClick={() => goTo("contact")}>
+          onClick={() => goTo("contact")}
+        >
           Work with me
         </button>
       </aside>

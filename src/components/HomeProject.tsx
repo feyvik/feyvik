@@ -2,13 +2,23 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
-import { ProjectImage, type Image } from "./ImageCard";
+import { PROJECTS, type Project } from "../data/projects";
 import FeatherIcon, { ArrowRight } from "feather-icons-react";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import AvatarTag from "./AvatarTag";
 import avatarImg from "../assets/KELV2726.jpg";
 
-const STACK = ["React","Angular","TypeScript","JavaScript","Tailwind CSS","Bootstrap","HTML5","CSS3","Affinity by Canva"];
+const STACK = [
+  "React",
+  "Angular",
+  "TypeScript",
+  "JavaScript",
+  "Tailwind CSS",
+  "Bootstrap",
+  "HTML5",
+  "CSS3",
+  "Affinity by Canva",
+];
 
 const ProjectWrapper = styled.section`
   padding: 7rem 6vw;
@@ -35,7 +45,13 @@ const ProjectWrapper = styled.section`
       }
       h2 {
         margin: 0;
-        em { font-style: italic; color: var(--primary-title); &::after { display: none; } }
+        em {
+          font-style: italic;
+          color: var(--primary-title);
+          &::after {
+            display: none;
+          }
+        }
       }
     }
 
@@ -51,7 +67,10 @@ const ProjectWrapper = styled.section`
       color: var(--text);
       text-decoration: none;
       white-space: nowrap;
-      transition: border-color 0.2s ease, color 0.2s ease, gap 0.2s ease;
+      transition:
+        border-color 0.2s ease,
+        color 0.2s ease,
+        gap 0.2s ease;
 
       &:hover {
         border-color: var(--primary);
@@ -93,7 +112,9 @@ const ProjectWrapper = styled.section`
     aspect-ratio: 4 / 3;
     background: var(--bg-alt);
     border: 1px solid var(--border);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
 
     img {
       width: 100%;
@@ -145,9 +166,15 @@ const ProjectWrapper = styled.section`
       transform: translateY(-4px);
       box-shadow: var(--shadow-lg);
     }
-    .project__img img { transform: scale(1.04); }
-    .project__title { color: var(--primary-ink); }
-    .project__cta { gap: 8px; }
+    .project__img img {
+      transform: scale(1.04);
+    }
+    .project__title {
+      color: var(--primary-ink);
+    }
+    .project__cta {
+      gap: 8px;
+    }
   }
 
   .tech-section {
@@ -173,6 +200,9 @@ const ProjectWrapper = styled.section`
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
     .pill {
@@ -183,7 +213,9 @@ const ProjectWrapper = styled.section`
       border: 1px solid var(--border);
       color: var(--text-2);
       background: var(--bg-alt);
-      transition: border-color 0.2s ease, color 0.2s ease;
+      transition:
+        border-color 0.2s ease,
+        color 0.2s ease;
 
       &:hover {
         border-color: var(--primary-ink);
@@ -195,54 +227,58 @@ const ProjectWrapper = styled.section`
 
 type SectionsProps = {
   projectRef?: React.RefObject<HTMLDivElement | null>;
+  /** How many projects to show. Leave empty to show all. */
   projectNumber?: number;
 };
 
 const HomeProject = ({ projectRef, projectNumber }: SectionsProps) => {
   const animRef = useScrollAnimation();
-  const [modal, setModal] = useState(false);
-  const [projectInfo, setProjectInfo] = useState<Image>({ id:0, image:"", name:"", description:"", link:"" });
+  const [selected, setSelected] = useState<Project | null>(null);
 
-  const handleSubmit = (info: Image) => { setModal(true); setProjectInfo(info); };
-
-  useEffect(() => {
-    if (modal) {
-      document.body.style.overflow = "hidden";
-      return () => { document.body.style.overflow = ""; };
-    }
-  }, [modal]);
+  const projects = PROJECTS.slice(0, projectNumber);
+  const hasMore = projects.length < PROJECTS.length;
 
   return (
     <ProjectWrapper ref={projectRef}>
       <div ref={animRef} className="animate-on-scroll">
         <div className="section-header">
           <div className="left">
-            <AvatarTag src={avatarImg} tag="// selected_works" className="mb-4" />
-            <h2>Projects that <em>speak.</em></h2>
+            <AvatarTag
+              src={avatarImg}
+              tag="// selected_works"
+              className="mb-4"
+            />
+            <h2>
+              Projects that <em>speak.</em>
+            </h2>
           </div>
-          {projectNumber && projectNumber < ProjectImage.length && (
+          {hasMore && (
             <Link to="/work" className="view-all">
-              View all {ProjectImage.length} projects <ArrowRight size={14} />
+              View all {PROJECTS.length} projects <ArrowRight size={14} />
             </Link>
           )}
         </div>
 
         <div className="grid">
-          {ProjectImage.slice(0, projectNumber).map((image: Image, i: number) => (
+          {projects.map((project, i) => (
             <button
-              key={image.id}
+              key={project.id}
               type="button"
               className="project"
-              onClick={() => handleSubmit(image)}>
+              aria-label={`View ${project.name} details`}
+              onClick={() => setSelected(project)}
+            >
               <div className="project__img">
-                <img src={image.image} alt={image.name} loading="lazy" />
+                <img src={project.image} alt="" loading="lazy" />
               </div>
               <div className="project__meta">
                 <span>
-                  <span className="project__num">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="project__title">{image.name}</span>
+                  <span className="project__num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="project__title">{project.name}</span>
                 </span>
-                <span className="project__cta">
+                <span className="project__cta" aria-hidden="true">
                   View <ArrowRight size={13} />
                 </span>
               </div>
@@ -252,22 +288,28 @@ const HomeProject = ({ projectRef, projectNumber }: SectionsProps) => {
 
         <div className="tech-section">
           <span className="tech-label">Stack</span>
-          <div className="pills">
-            {STACK.map((s) => <span key={s} className="pill">{s}</span>)}
-          </div>
+          <ul className="pills">
+            {STACK.map((s) => (
+              <li key={s} className="pill">
+                {s}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      {modal && <ProjectModal handleSetModal={setModal} projectData={projectInfo} />}
+      {selected && (
+        <ProjectModal project={selected} onClose={() => setSelected(null)} />
+      )}
     </ProjectWrapper>
   );
 };
 
 export default HomeProject;
 
-type modalPreviewProps = {
-  handleSetModal: (v: boolean) => void;
-  projectData: Image;
+type ProjectModalProps = {
+  project: Project;
+  onClose: () => void;
 };
 
 const ModalOverlay = styled.div`
@@ -278,7 +320,7 @@ const ModalOverlay = styled.div`
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(0,0,0,0.6);
+  background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(8px);
 `;
 
@@ -289,7 +331,7 @@ const ModalBox = styled.div`
   overflow: hidden;
   width: 100%;
   max-width: 520px;
-  box-shadow: 0 32px 80px rgba(0,0,0,0.25);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.25);
   position: relative;
 
   .modal-close {
@@ -303,14 +345,16 @@ const ModalBox = styled.div`
     align-items: center;
     justify-content: center;
     border-radius: 6px;
-    background: rgba(0,0,0,0.3);
+    background: rgba(0, 0, 0, 0.3);
     color: #fff;
     border: none;
     cursor: pointer;
     padding: 0;
     transition: background 0.2s ease;
 
-    &:hover { background: rgba(0,0,0,0.5) !important; }
+    &:hover {
+      background: rgba(0, 0, 0, 0.5) !important;
+    }
   }
 
   .modal-image {
@@ -318,13 +362,17 @@ const ModalBox = styled.div`
     aspect-ratio: 16/9;
     overflow: hidden;
 
-    img { width: 100%; height: 100%; object-fit: cover; }
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 
   .modal-body {
     padding: 1.5rem;
 
-    h5 {
+    h3 {
       font-size: 1.25rem;
       font-family: var(--font-heading);
       margin-bottom: 0.6rem;
@@ -356,7 +404,10 @@ const ModalBox = styled.div`
         text-decoration: none;
         transition: background 0.2s ease;
 
-        &:hover { background: var(--primary-hover) !important; color: var(--on-primary) !important; }
+        &:hover {
+          background: var(--primary-hover) !important;
+          color: var(--on-primary) !important;
+        }
       }
 
       button.btn-close {
@@ -369,35 +420,67 @@ const ModalBox = styled.div`
         cursor: pointer;
         transition: border-color 0.2s ease;
 
-        &:hover { border-color: var(--primary-ink); }
+        &:hover {
+          border-color: var(--primary-ink);
+        }
       }
     }
   }
 `;
 
-const ProjectModal = ({ handleSetModal, projectData }: modalPreviewProps) => (
-  <ModalOverlay onClick={() => handleSetModal(false)}>
-    <ModalBox onClick={(e) => e.stopPropagation()}>
-      <button className="modal-close" onClick={() => handleSetModal(false)} aria-label="Close">
-        <FeatherIcon icon="x" size={16} />
-      </button>
-      {projectData && (
-        <>
-          <div className="modal-image">
-            <img src={projectData.image} alt={projectData.name} />
+const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
+  // Lock page scroll and close on Escape while the modal is open
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <ModalOverlay onClick={onClose}>
+      <ModalBox
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-modal-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          className="modal-close"
+          onClick={onClose}
+          aria-label="Close"
+          autoFocus
+        >
+          <FeatherIcon icon="x" size={16} />
+        </button>
+        <div className="modal-image">
+          <img
+            src={project.image}
+            alt={`Screenshot of ${project.name}`}
+            decoding="async"
+          />
+        </div>
+        <div className="modal-body">
+          <h3 id="project-modal-title">{project.name}</h3>
+          <p>{project.description}</p>
+          <div className="modal-actions">
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-view"
+            >
+              View project <FeatherIcon icon="external-link" size={13} />
+            </a>
+            <button className="btn-close" onClick={onClose}>
+              Close
+            </button>
           </div>
-          <div className="modal-body">
-            <h5>{projectData.name}</h5>
-            <p>{projectData.description}</p>
-            <div className="modal-actions">
-              <Link to={projectData.link} target="_blank" className="btn-view">
-                View Project <FeatherIcon icon="external-link" size={13} />
-              </Link>
-              <button className="btn-close" onClick={() => handleSetModal(false)}>Close</button>
-            </div>
-          </div>
-        </>
-      )}
-    </ModalBox>
-  </ModalOverlay>
-);
+        </div>
+      </ModalBox>
+    </ModalOverlay>
+  );
+};

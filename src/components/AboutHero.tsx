@@ -1,5 +1,6 @@
 /** @format */
 
+import { Link } from "react-router-dom";
 import img from "../assets/KELV2726.jpg";
 
 const INTRO = [
@@ -39,9 +40,10 @@ export default function AboutHero() {
   return (
     <div className="pt-32 pb-24 px-6">
       <div className="max-w-5xl mx-auto">
-        <a
+        <Link
+          to="/"
           className="inline-flex items-center gap-2 text-[var(--text-2)] hover:text-[var(--primary-ink)] transition-colors mb-12"
-          href="/">
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -53,12 +55,13 @@ export default function AboutHero() {
             strokeLinecap="round"
             strokeLinejoin="round"
             className="w-4 h-4"
-            aria-hidden="true">
+            aria-hidden="true"
+          >
             <path d="m12 19-7-7 7-7"></path>
             <path d="M19 12H5"></path>
           </svg>
           Back to Home
-        </a>
+        </Link>
 
         <div className="flex flex-col md:flex-row items-center md:items-center gap-8 md:gap-12 text-center md:text-left">
           <div className="w-44 h-44 md:w-60 md:h-60 rounded-full overflow-hidden bg-secondary border-4 border-accent/40 shadow-xl flex-shrink-0">
@@ -90,7 +93,8 @@ export default function AboutHero() {
                     i === 0
                       ? "text-xl md:text-2xl leading-relaxed text-[var(--text)]"
                       : "text-lg leading-[1.8] text-[var(--text-2)]"
-                  }>
+                  }
+                >
                   {p}
                 </p>
               ))}
@@ -109,7 +113,8 @@ export default function AboutHero() {
                   {c.paragraphs.map((p, i) => (
                     <p
                       key={i}
-                      className="text-lg leading-[1.8] text-[var(--text-2)]">
+                      className="text-lg leading-[1.8] text-[var(--text-2)]"
+                    >
                       {p}
                     </p>
                   ))}

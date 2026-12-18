@@ -27,7 +27,12 @@ const Footer = () => (
         <div className="site-footer__col">
           <p className="site-footer__heading">Connect</p>
           {SOCIALS.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {s.label}
             </a>
           ))}

@@ -11,7 +11,6 @@ export const SOCIALS = [
   { label: "Facebook", href: "https://www.facebook.com/feyvik/" },
 ];
 
-
 export const SERVICES = [
   {
     icon: "code",

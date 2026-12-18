@@ -149,9 +149,6 @@
   max-height: 100%;
   max-width: 100%;
   object-fit: contain;
-  filter: grayscale(1);
-  opacity: 0.75;
-  transition: filter 0.3s ease, opacity 0.3s ease;
 }
 .pf-logos__row li:hover img {
   filter: none;

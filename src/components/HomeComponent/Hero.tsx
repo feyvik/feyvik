@@ -31,7 +31,10 @@ const Hero = () => {
             <button className="btn btn-primary" onClick={() => goTo("contact")}>
               Work with me <FeatherIcon icon="arrow-right" size={16} />
             </button>
-            <button className="btn btn-outline" onClick={() => goTo("projects")}>
+            <button
+              className="btn btn-outline"
+              onClick={() => goTo("projects")}
+            >
               See my work
             </button>
           </div>
@@ -40,7 +43,13 @@ const Hero = () => {
         <div className="hero__visual hero-image-enter">
           <div className="hero__ring" aria-hidden="true" />
           <div className="hero__photo">
-            <img src={img} alt="Favour Vivian" fetchPriority="high" />
+            <img
+              src={img}
+              alt="Favour Vivian"
+              width={1200}
+              height={1600}
+              fetchPriority="high"
+            />
           </div>
           <div className="hero__badge hero__badge--top">
             <FeatherIcon icon="code" size={15} />
@@ -56,7 +65,8 @@ const Hero = () => {
       <button
         className="hero__scroll"
         onClick={() => goTo("about")}
-        aria-label="Scroll to about section">
+        aria-label="Scroll to about section"
+      >
         <FeatherIcon icon="arrow-down" size={18} />
       </button>
     </section>

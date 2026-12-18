@@ -3,7 +3,7 @@
 import FeatherIcon from "feather-icons-react";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import { EMAIL, SOCIALS } from "../../data/profile";
-import img from "../../assets/IMG_1.jpg";
+import img from "../../assets/web/contact-avatar.jpg";
 
 type SectionsProps = {
   contactRef: React.RefObject<HTMLDivElement | null>;
@@ -35,7 +35,10 @@ export default function ContactSection({ contactRef }: SectionsProps) {
 
   return (
     <section ref={contactRef} className="section contact">
-      <div ref={animRef} className="container-x animate-on-scroll contact__grid">
+      <div
+        ref={animRef}
+        className="container-x animate-on-scroll contact__grid"
+      >
         <div className="contact__intro">
           <span className="eyebrow">Get in touch</span>
           <h2>
@@ -43,11 +46,12 @@ export default function ContactSection({ contactRef }: SectionsProps) {
           </h2>
           <p className="lead">
             Tell me about your team, what you need and your timeline. Whether
-            it's a product, a collaboration or a classroom — I'd love to hear from you.
+            it's a product, a collaboration or a classroom — I'd love to hear
+            from you.
           </p>
 
           <div className="contact__person">
-            <img src={img} alt="" />
+            <img src={img} alt="" width={56} height={56} loading="lazy" />
             <div>
               <p className="contact__small">Or email me directly</p>
               <a className="contact__email" href={`mailto:${EMAIL}`}>
@@ -58,7 +62,13 @@ export default function ContactSection({ contactRef }: SectionsProps) {
 
           <div className="contact__socials">
             {SOCIALS.slice(0, 4).map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="chip">
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="chip"
+              >
                 {s.label}
               </a>
             ))}
@@ -66,11 +76,12 @@ export default function ContactSection({ contactRef }: SectionsProps) {
         </div>
 
         <div className="contact__options">
-          {OPTIONS.map((o) => (
+          {OPTIONS.map((o, i) => (
             <a
               key={o.title}
-              className="card card-hover contact-option"
-              href={`mailto:${EMAIL}?subject=${encodeURIComponent(o.subject)}`}>
+              className={`card card-hover contact-option ${i === 0 ? "card--dark" : ""}`}
+              href={`mailto:${EMAIL}?subject=${encodeURIComponent(o.subject)}`}
+            >
               <span className="service__icon">
                 <FeatherIcon icon={o.icon} size={20} />
               </span>
@@ -78,7 +89,11 @@ export default function ContactSection({ contactRef }: SectionsProps) {
                 <strong>{o.title}</strong>
                 <span>{o.text}</span>
               </span>
-              <FeatherIcon icon="arrow-up-right" size={18} className="contact-option__arrow" />
+              <FeatherIcon
+                icon="arrow-up-right"
+                size={18}
+                className="contact-option__arrow"
+              />
             </a>
           ))}
         </div>

@@ -19,7 +19,10 @@ export default function Services() {
 
         <div className="services">
           {SERVICES.map((s, i) => (
-            <article className="card card-hover service" key={s.title}>
+            <article
+              key={s.title}
+              className={`card card-hover service ${i === 1 ? "card--dark" : ""}`}
+            >
               <div className="service__top">
                 <span className="service__icon">
                   <FeatherIcon icon={s.icon} size={20} />
@@ -30,7 +33,8 @@ export default function Services() {
               <p>{s.description}</p>
               <a
                 className="link-arrow"
-                href={`mailto:${EMAIL}?subject=${encodeURIComponent(s.subject)}`}>
+                href={`mailto:${EMAIL}?subject=${encodeURIComponent(s.subject)}`}
+              >
                 {s.cta} <FeatherIcon icon="arrow-right" size={15} />
               </a>
             </article>

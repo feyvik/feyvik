@@ -35,7 +35,7 @@ const Home = ({ aboutRef, projectRef, contactRef }: SectionsProps) => {
   }, [location.state, aboutRef, projectRef, contactRef]);
 
   return (
-    <main>
+    <main id="main">
       <Hero />
       <AboutMe aboutRef={aboutRef} />
       <Services />

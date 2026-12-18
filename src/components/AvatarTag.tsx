@@ -43,7 +43,7 @@ type AvatarTagProps = {
   className?: string;
 };
 
-const AvatarTag = ({ src, alt = "profile", tag, className }: AvatarTagProps) => (
+const AvatarTag = ({ src, alt = "", tag, className }: AvatarTagProps) => (
   <Wrapper className={`flex items-center gap-5 ${className ?? ""}`}>
     <div className="avatar-frame shadow-2xl rounded-full bg-secondary border-4 border-secondary/10">
       <img src={src} alt={alt} loading="lazy" />

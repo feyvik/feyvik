@@ -22,8 +22,11 @@ export default function Learning() {
         </div>
 
         <ul className="learning__list">
-          {LEARNING.map((item) => (
-            <li key={item.title} className="card card-hover learning-card">
+          {LEARNING.map((item, i) => (
+            <li
+              key={item.title}
+              className={`card card-hover learning-card ${i === 0 ? "card--teal" : ""}`}
+            >
               <span className="service__icon">
                 <FeatherIcon icon={item.icon} size={20} />
               </span>

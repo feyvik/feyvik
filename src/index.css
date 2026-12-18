@@ -1,7 +1,5 @@
 /** @format */
 
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap");
-
 @config "../tailwind.config.ts";
 @import "tailwindcss";
 
@@ -185,6 +183,23 @@ h2 em::after {
 }
 }
 
+/* ───────────────────────── Skip link ───────────────────────── */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--secondary);
+  color: var(--on-secondary);
+  font-weight: 600;
+  transform: translateY(-150%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
 /* ───────────────────────── Layout helpers ───────────────────────── */
 .container-x {
   width: 100%;
@@ -358,6 +373,33 @@ h2 em::after {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+/* filled cards: use on one or two cards per section to add contrast */
+.card--dark {
+  background: var(--secondary);
+  border-color: transparent;
+  --text: var(--on-secondary);
+  --text-2: rgba(245, 243, 238, 0.72);
+  --text-3: rgba(245, 243, 238, 0.58);
+  --primary-ink: #3fd0d9;
+  --primary-soft: rgba(0, 171, 182, 0.18);
+  --accent-ink: var(--accent);
+  color: var(--text);
+}
+.dark .card--dark {
+  background: #050505;
+  border-color: var(--border);
+}
+.card--teal {
+  background: var(--primary);
+  border-color: transparent;
+  --text: #0b0b0b;
+  --text-2: rgba(11, 11, 11, 0.78);
+  --text-3: rgba(11, 11, 11, 0.7);
+  --primary-ink: #0b0b0b;
+  --primary-soft: rgba(11, 11, 11, 0.1);
+  --accent-ink: #0b0b0b;
+  color: var(--text);
 }
 .card-hover:hover {
   transform: translateY(-4px);
