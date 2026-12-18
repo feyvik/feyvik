@@ -1,26 +1,27 @@
 /** @format */
-import img1 from "../assets/project/1.jpg";
-import img2 from "../assets/project/2.jpg";
-import img3 from "../assets/project/3.png";
-import img4 from "../assets/project/4.png";
-import img5 from "../assets/project/5.png";
-import img6 from "../assets/project/6.jpg";
-import img7 from "../assets/project/7.jpg";
-import img8 from "../assets/project/8.jpg";
-import img9 from "../assets/project/9.jpg";
-import img10 from "../assets/project/16.png";
-import img11 from "../assets/project/17.png";
-import img12 from "../assets/project/GrowNaija.png";
+// Screenshots are web-sized copies (max 1200px) of the originals in assets/project.
+import img1 from "../assets/web/project-1.jpg";
+import img2 from "../assets/web/project-2.jpg";
+import img3 from "../assets/web/project-3.jpg";
+import img4 from "../assets/web/project-4.jpg";
+import img5 from "../assets/web/project-5.jpg";
+import img6 from "../assets/web/project-6.jpg";
+import img7 from "../assets/web/project-7.jpg";
+import img8 from "../assets/web/project-8.jpg";
+import img9 from "../assets/web/project-9.jpg";
+import img10 from "../assets/web/project-16.jpg";
+import img11 from "../assets/web/project-17.jpg";
+import img12 from "../assets/web/project-GrowNaija.jpg";
 
-export interface Image {
+export type Project = {
   id: number;
   image: string;
   name: string;
   description: string;
   link: string;
-}
+};
 
-export const ProjectImage: Image[] = [
+export const PROJECTS: Project[] = [
   {
     id: 12,
     image: img12,

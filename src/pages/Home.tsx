@@ -1,12 +1,12 @@
 /** @format */
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import AboutMe from "../components/HomeComponent/AboutMe";
-import ContactSection from "../components/HomeComponent/ContactSection";
 import Hero from "../components/HomeComponent/Hero";
+import AboutMe from "../components/HomeComponent/AboutMe";
+import Services from "../components/HomeComponent/Services";
 import HomeProject from "../components/HomeProject";
-import ImageCarousel from "../components/ImageCarousel";
-import DesignGallery from "../components/DesignGallery/DesignGallery";
+import Learning from "../components/HomeComponent/Learning";
+import ContactSection from "../components/HomeComponent/ContactSection";
 
 type SectionsProps = {
   aboutRef: React.RefObject<HTMLDivElement | null>;
@@ -35,14 +35,14 @@ const Home = ({ aboutRef, projectRef, contactRef }: SectionsProps) => {
   }, [location.state, aboutRef, projectRef, contactRef]);
 
   return (
-    <div>
+    <main id="main">
       <Hero />
       <AboutMe aboutRef={aboutRef} />
+      <Services />
       <HomeProject projectRef={projectRef} projectNumber={3} />
-      <ImageCarousel />
-      <DesignGallery projectNumber={3} />
+      <Learning />
       <ContactSection contactRef={contactRef} />
-    </div>
+    </main>
   );
 };
 

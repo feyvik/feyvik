@@ -2,13 +2,23 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
-import { ProjectImage, type Image } from "./ImageCard";
+import { PROJECTS, type Project } from "../data/projects";
 import FeatherIcon, { ArrowRight } from "feather-icons-react";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import AvatarTag from "./AvatarTag";
 import avatarImg from "../assets/KELV2726.jpg";
 
-const STACK = ["Angular","TypeScript","JavaScript","Tailwind CSS","Bootstrap","React","HTML5","CSS3","Affinity by Canva"];
+const STACK = [
+  "React",
+  "Angular",
+  "TypeScript",
+  "JavaScript",
+  "Tailwind CSS",
+  "Bootstrap",
+  "HTML5",
+  "CSS3",
+  "Affinity by Canva",
+];
 
 const ProjectWrapper = styled.section`
   padding: 7rem 6vw;
@@ -16,7 +26,7 @@ const ProjectWrapper = styled.section`
 
   .section-header {
     max-width: 1100px;
-    margin: 0 auto 3.5rem;
+    margin: 0 auto 3rem;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -25,110 +35,145 @@ const ProjectWrapper = styled.section`
 
     .left {
       .tag {
-        font-family: "JetBrains Mono", monospace;
+        font-family: var(--font-mono);
         font-size: 0.7rem;
         font-weight: 500;
-        color: var(--accent);
+        color: var(--primary-ink);
         letter-spacing: 0.05em;
         margin-bottom: 0.75rem;
         display: block;
       }
       h2 {
         margin: 0;
-        em { font-style: italic; color: var(--accent); }
+        em {
+          font-style: italic;
+          color: var(--primary-title);
+          &::after {
+            display: none;
+          }
+        }
       }
     }
 
     .view-all {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 0.78rem;
+      gap: 8px;
+      padding: 0.7rem 1.2rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 999px;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--text-3);
+      color: var(--text);
       text-decoration: none;
-      letter-spacing: 0.04em;
       white-space: nowrap;
-      transition: color 0.2s ease, gap 0.2s ease;
+      transition:
+        border-color 0.2s ease,
+        color 0.2s ease,
+        gap 0.2s ease;
 
       &:hover {
-        color: var(--accent) !important;
-        gap: 11px;
+        border-color: var(--primary);
+        color: var(--primary-ink) !important;
+        gap: 12px;
       }
     }
   }
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem 1.75rem;
     max-width: 1100px;
     margin: 0 auto;
+
+    @media (max-width: 960px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (max-width: 600px) {
+      grid-template-columns: 1fr;
+    }
   }
 
-  .card {
-    position: relative;
+  .project {
+    display: block;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .project__img {
     border-radius: 12px;
     overflow: hidden;
     aspect-ratio: 4 / 3;
-    background: var(--bg-3);
-    cursor: pointer;
+    background: var(--bg-alt);
     border: 1px solid var(--border);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
 
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.5s ease;
+      object-position: top;
+      transition: transform 0.6s ease;
     }
+  }
 
-    .overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%);
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      opacity: 0;
-      transition: opacity 0.3s ease;
+  .project__meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .project__num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-ink);
+    margin-right: 0.6rem;
+  }
+
+  .project__title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: color 0.2s ease;
+  }
+
+  .project__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary-ink);
+    white-space: nowrap;
+    transition: gap 0.2s ease;
+  }
+
+  .project:hover {
+    .project__img {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
     }
-
-    .card-title {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #fff;
-      margin-bottom: 0.5rem;
+    .project__img img {
+      transform: scale(1.04);
     }
-
-    .card-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: rgba(255,255,255,0.6);
-      background: none;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      transform: translateY(6px);
-      opacity: 0;
-      transition: all 0.25s ease 0.04s;
-
-      &:hover { color: #fff !important; }
+    .project__title {
+      color: var(--primary-ink);
     }
-
-    &:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.14);
-
-      img { transform: scale(1.04); }
-      .overlay { opacity: 1; }
-      .card-cta { opacity: 1; transform: translateY(0); }
+    .project__cta {
+      gap: 8px;
     }
   }
 
@@ -143,7 +188,7 @@ const ProjectWrapper = styled.section`
     flex-wrap: wrap;
 
     .tech-label {
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-mono);
       font-size: 0.68rem;
       font-weight: 500;
       color: var(--text-3);
@@ -155,6 +200,9 @@ const ProjectWrapper = styled.section`
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
     .pill {
@@ -164,12 +212,14 @@ const ProjectWrapper = styled.section`
       border-radius: 4px;
       border: 1px solid var(--border);
       color: var(--text-2);
-      background: var(--surface);
-      transition: border-color 0.2s ease, color 0.2s ease;
+      background: var(--bg-alt);
+      transition:
+        border-color 0.2s ease,
+        color 0.2s ease;
 
       &:hover {
-        border-color: var(--accent);
-        color: var(--accent);
+        border-color: var(--primary-ink);
+        color: var(--primary-ink);
       }
     }
   }
@@ -177,70 +227,89 @@ const ProjectWrapper = styled.section`
 
 type SectionsProps = {
   projectRef?: React.RefObject<HTMLDivElement | null>;
+  /** How many projects to show. Leave empty to show all. */
   projectNumber?: number;
 };
 
 const HomeProject = ({ projectRef, projectNumber }: SectionsProps) => {
   const animRef = useScrollAnimation();
-  const [modal, setModal] = useState(false);
-  const [projectInfo, setProjectInfo] = useState<Image>({ id:0, image:"", name:"", description:"", link:"" });
+  const [selected, setSelected] = useState<Project | null>(null);
 
-  const handleSubmit = (info: Image) => { setModal(true); setProjectInfo(info); };
-
-  useEffect(() => {
-    if (modal) {
-      document.body.style.overflow = "hidden";
-      return () => { document.body.style.overflow = ""; };
-    }
-  }, [modal]);
+  const projects = PROJECTS.slice(0, projectNumber);
+  const hasMore = projects.length < PROJECTS.length;
 
   return (
     <ProjectWrapper ref={projectRef}>
       <div ref={animRef} className="animate-on-scroll">
         <div className="section-header">
           <div className="left">
-            <AvatarTag src={avatarImg} tag="// selected_works" className="mb-4" />
-            <h2>Projects that <em>speak.</em></h2>
+            <AvatarTag
+              src={avatarImg}
+              tag="// selected_works"
+              className="mb-4"
+            />
+            <h2>
+              Projects that <em>speak.</em>
+            </h2>
           </div>
-          {projectNumber && projectNumber < ProjectImage.length && (
+          {hasMore && (
             <Link to="/work" className="view-all">
-              View all <ArrowRight size={13} />
+              View all {PROJECTS.length} projects <ArrowRight size={14} />
             </Link>
           )}
         </div>
 
         <div className="grid">
-          {ProjectImage.slice(0, projectNumber).map((image: Image) => (
-            <div key={image.id} className="card">
-              <img src={image.image} alt={image.name} loading="lazy" />
-              <div className="overlay">
-                <p className="card-title">{image.name}</p>
-                <button type="button" className="card-cta" onClick={() => handleSubmit(image)}>
-                  View project <FeatherIcon icon="arrow-right" size={12} />
-                </button>
+          {projects.map((project, i) => (
+            <button
+              key={project.id}
+              type="button"
+              className="project"
+              aria-label={`View ${project.name} details`}
+              onClick={() => setSelected(project)}
+            >
+              <div className="project__img">
+                <img src={project.image} alt="" loading="lazy" />
               </div>
-            </div>
+              <div className="project__meta">
+                <span>
+                  <span className="project__num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="project__title">{project.name}</span>
+                </span>
+                <span className="project__cta" aria-hidden="true">
+                  View <ArrowRight size={13} />
+                </span>
+              </div>
+            </button>
           ))}
         </div>
 
         <div className="tech-section">
           <span className="tech-label">Stack</span>
-          <div className="pills">
-            {STACK.map((s) => <span key={s} className="pill">{s}</span>)}
-          </div>
+          <ul className="pills">
+            {STACK.map((s) => (
+              <li key={s} className="pill">
+                {s}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      {modal && <ProjectModal handleSetModal={setModal} projectData={projectInfo} />}
+      {selected && (
+        <ProjectModal project={selected} onClose={() => setSelected(null)} />
+      )}
     </ProjectWrapper>
   );
 };
 
 export default HomeProject;
 
-type modalPreviewProps = {
-  handleSetModal: (v: boolean) => void;
-  projectData: Image;
+type ProjectModalProps = {
+  project: Project;
+  onClose: () => void;
 };
 
 const ModalOverlay = styled.div`
@@ -251,18 +320,18 @@ const ModalOverlay = styled.div`
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(0,0,0,0.6);
+  background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(8px);
 `;
 
 const ModalBox = styled.div`
-  background: var(--bg-2);
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: 14px;
   overflow: hidden;
   width: 100%;
   max-width: 520px;
-  box-shadow: 0 32px 80px rgba(0,0,0,0.25);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.25);
   position: relative;
 
   .modal-close {
@@ -276,14 +345,16 @@ const ModalBox = styled.div`
     align-items: center;
     justify-content: center;
     border-radius: 6px;
-    background: rgba(0,0,0,0.3);
+    background: rgba(0, 0, 0, 0.3);
     color: #fff;
     border: none;
     cursor: pointer;
     padding: 0;
     transition: background 0.2s ease;
 
-    &:hover { background: rgba(0,0,0,0.5) !important; }
+    &:hover {
+      background: rgba(0, 0, 0, 0.5) !important;
+    }
   }
 
   .modal-image {
@@ -291,15 +362,19 @@ const ModalBox = styled.div`
     aspect-ratio: 16/9;
     overflow: hidden;
 
-    img { width: 100%; height: 100%; object-fit: cover; }
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 
   .modal-body {
     padding: 1.5rem;
 
-    h5 {
+    h3 {
       font-size: 1.25rem;
-      font-family: "Cormorant Garamond", serif;
+      font-family: var(--font-heading);
       margin-bottom: 0.6rem;
     }
 
@@ -321,20 +396,23 @@ const ModalBox = styled.div`
         justify-content: center;
         gap: 6px;
         padding: 0.75rem;
-        background: var(--accent);
-        color: #fff;
+        background: var(--primary);
+        color: var(--on-primary);
         border-radius: 6px;
         font-size: 0.82rem;
         font-weight: 600;
         text-decoration: none;
         transition: background 0.2s ease;
 
-        &:hover { background: #5570ff !important; color: #fff !important; }
+        &:hover {
+          background: var(--primary-hover) !important;
+          color: var(--on-primary) !important;
+        }
       }
 
       button.btn-close {
         padding: 0.75rem 1.25rem;
-        background: var(--surface);
+        background: var(--bg-alt);
         color: var(--text-2);
         border: 1px solid var(--border);
         border-radius: 6px;
@@ -342,35 +420,67 @@ const ModalBox = styled.div`
         cursor: pointer;
         transition: border-color 0.2s ease;
 
-        &:hover { border-color: var(--accent); }
+        &:hover {
+          border-color: var(--primary-ink);
+        }
       }
     }
   }
 `;
 
-const ProjectModal = ({ handleSetModal, projectData }: modalPreviewProps) => (
-  <ModalOverlay onClick={() => handleSetModal(false)}>
-    <ModalBox onClick={(e) => e.stopPropagation()}>
-      <button className="modal-close" onClick={() => handleSetModal(false)} aria-label="Close">
-        <FeatherIcon icon="x" size={16} />
-      </button>
-      {projectData && (
-        <>
-          <div className="modal-image">
-            <img src={projectData.image} alt={projectData.name} />
+const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
+  // Lock page scroll and close on Escape while the modal is open
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <ModalOverlay onClick={onClose}>
+      <ModalBox
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-modal-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          className="modal-close"
+          onClick={onClose}
+          aria-label="Close"
+          autoFocus
+        >
+          <FeatherIcon icon="x" size={16} />
+        </button>
+        <div className="modal-image">
+          <img
+            src={project.image}
+            alt={`Screenshot of ${project.name}`}
+            decoding="async"
+          />
+        </div>
+        <div className="modal-body">
+          <h3 id="project-modal-title">{project.name}</h3>
+          <p>{project.description}</p>
+          <div className="modal-actions">
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-view"
+            >
+              View project <FeatherIcon icon="external-link" size={13} />
+            </a>
+            <button className="btn-close" onClick={onClose}>
+              Close
+            </button>
           </div>
-          <div className="modal-body">
-            <h5>{projectData.name}</h5>
-            <p>{projectData.description}</p>
-            <div className="modal-actions">
-              <Link to={projectData.link} target="_blank" className="btn-view">
-                View Project <FeatherIcon icon="external-link" size={13} />
-              </Link>
-              <button className="btn-close" onClick={() => handleSetModal(false)}>Close</button>
-            </div>
-          </div>
-        </>
-      )}
-    </ModalBox>
-  </ModalOverlay>
-);
+        </div>
+      </ModalBox>
+    </ModalOverlay>
+  );
+};
