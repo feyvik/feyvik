@@ -20,6 +20,7 @@ const Footer = () => (
         <div className="site-footer__col">
           <p className="site-footer__heading">Explore</p>
           <Link to="/work">Development work</Link>
+          <Link to="/brand">Brand work</Link>
           <Link to="/profile">Profile</Link>
           <a href={`mailto:${EMAIL}`}>Contact</a>
         </div>

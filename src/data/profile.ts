@@ -58,3 +58,27 @@ export const LEARNING = [
       "Learning how to become an AI influencer — creating content about AI tools and workflows, and sharing what I learn in public.",
   },
 ] as const;
+
+// Steps I follow when building a logo and brand identity.
+export const BRAND_PROCESS = [
+  {
+    title: "Discover",
+    text: "Learn the product, the audience and the competition before drawing anything.",
+  },
+  {
+    title: "Position",
+    text: "Write down what the brand stands for, who it's for and how it should feel.",
+  },
+  {
+    title: "Sketch",
+    text: "Explore many rough ideas on paper, then pick the few that say the most.",
+  },
+  {
+    title: "Refine",
+    text: "Turn the best idea into a clean mark: balance, spacing, colour and type.",
+  },
+  {
+    title: "Apply",
+    text: "Test the logo where it will live: app icons, apparel, social and print.",
+  },
+];

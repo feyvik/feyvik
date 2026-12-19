@@ -8,6 +8,8 @@ import Footer from "./components/Footer";
 // Inner pages load only when someone visits them.
 const About = lazy(() => import("./pages/About"));
 const Projects = lazy(() => import("./pages/Projects"));
+const Brand = lazy(() => import("./pages/Brand"));
+const BrandDetail = lazy(() => import("./pages/BrandDetail"));
 
 function ScrollToTop() {
   const { pathname, state } = useLocation();
@@ -50,6 +52,8 @@ function App() {
           />
           <Route path="/profile" element={<About />} />
           <Route path="/work" element={<Projects />} />
+          <Route path="/brand" element={<Brand />} />
+          <Route path="/brand/:slug" element={<BrandDetail />} />
           <Route path="/design" element={<Navigate to="/work" replace />} />
         </Routes>
       </Suspense>
