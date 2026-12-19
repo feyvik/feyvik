@@ -529,6 +529,20 @@ color: #000000;
   .learning__intro {
     position: static;
   }
+  .learning__list {
+    grid-template-columns: 1fr;
+  }
+  .learning-card {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: none;
+    align-items: start;
+  }
+}
+@media (max-width: 420px) {
+  .learning-card {
+    grid-template-columns: 1fr;
+    padding: 1.4rem 1.5rem;
+  }
 }
 
 /* ═════════════════════════ Brand work ═════════════════════════ */
