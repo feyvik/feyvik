@@ -1,18 +1,16 @@
 /** @format */
-// Logo and brand identity work.
-// To add a new brand: put its images in src/assets/logos, import them below
-// and add one object to BRANDS. Its page appears at /brand/<slug>.
+
 import throughlineLogo from "../assets/logos/throughline-logo.jpg";
 import throughlineBoard from "../assets/logos/throughline.jpg";
 
 export type Brand = {
-  slug: string; // used in the URL, e.g. "throughline"
+  slug: string; 
   name: string;
   tagline: string;
-  category: string; // e.g. "SaaS", "Fashion", "Food"
+  category: string;
   year: string;
-  logo: string; // card image on the /brand page
-  images: string[]; // brand board, mockups etc. shown on the detail page
+  logo: string; 
+  images: string[];
   brief: string;
   idea: string;
   colors: { name: string; hex: string }[];
