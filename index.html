@@ -13,6 +13,7 @@
     />
     <title>Favour Vivian — React & Angular Developer</title>
     <script>
+      localStorage.setItem("theme", localStorage.getItem("theme") || "dark");
       if (localStorage.getItem("theme") === "dark")
         document.documentElement.classList.add("dark");
     </script>
