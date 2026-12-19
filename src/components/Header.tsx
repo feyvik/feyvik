@@ -17,7 +17,6 @@ type Section = "about" | "projects" | "contact";
 const Header = ({ aboutRef, projectRef, contactRef }: HeaderProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  // index.html already applies the saved theme before React loads
   const [isDark, setIsDark] = useState(() =>
     document.documentElement.classList.contains("dark"),
   );
