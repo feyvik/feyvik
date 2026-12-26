@@ -26,9 +26,9 @@
   --on-secondary: #f5f3ee;
 
   /* accent: gold */
-  --accent: #c5a66b;
-  --accent-hover: #d4b780;
-  --accent-ink: #85682f; /* gold for small text on light backgrounds (AA) */
+  --accent: #F72B26;
+  --accent-hover: #cd6867;
+  --accent-ink: #6e2524; /* gold for small text on light backgrounds (AA) */
   --accent-soft: rgba(197, 166, 107, 0.16);
 
   /* neutrals */
@@ -60,7 +60,7 @@
   --primary-ink: #3fd0d9;
   --primary-title: var(--primary);
   --primary-soft: rgba(0, 171, 182, 0.14);
-  --accent-ink: #d9bf8b;
+  --accent-ink: #F72B26;
   --bg: #0e0e0e;
   --bg-alt: #151515;
   --card: #1c1c1c;
