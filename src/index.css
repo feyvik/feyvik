@@ -18,9 +18,9 @@
   --on-secondary: #f5f3ee;
 
   /* accent: gold */
-  --accent: #c5a66b;
-  --accent-hover: #d4b780;
-  --accent-ink: #85682f; /* gold for small text on light backgrounds (AA) */
+  --accent: #F72B26;
+  --accent-hover: #cd6867;
+  --accent-ink: #6e2524; /* gold for small text on light backgrounds (AA) */
   --accent-soft: rgba(197, 166, 107, 0.16);
 
   /* neutrals */
@@ -38,9 +38,9 @@
   --shadow-lg: 0 24px 60px rgba(11, 11, 11, 0.14);
 
   /* type */
-  --font-heading: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-heading: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
   /* shape */
   --radius-sm: 8px;
@@ -52,7 +52,7 @@
   --primary-ink: #3fd0d9;
   --primary-title: var(--primary);
   --primary-soft: rgba(0, 171, 182, 0.14);
-  --accent-ink: #d9bf8b;
+  --accent-ink: #ff5a55; /* lighter red: small text on dark cards (AA) */
   --bg: #0e0e0e;
   --bg-alt: #151515;
   --card: #1c1c1c;
@@ -400,22 +400,10 @@ h2 em::after {
 }
 
 /* ───────────────────────── Motion ───────────────────────── */
-@keyframes fadeInUp {
+/* moves without fading, so the main content is visible from the first paint */
+@keyframes slideUp {
   from {
-    opacity: 0;
     transform: translateY(28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
   }
 }
 @keyframes floaty {
@@ -458,7 +446,7 @@ h2 em::after {
   transform: translateY(0);
 }
 .hero-enter {
-  animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: slideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .hero-enter-delay-1 {
   animation-delay: 0.1s;
@@ -470,7 +458,7 @@ h2 em::after {
   animation-delay: 0.36s;
 }
 .hero-image-enter {
-  animation: fadeIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  animation: slideUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
 @media (prefers-reduced-motion: reduce) {

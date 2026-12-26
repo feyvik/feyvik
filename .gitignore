@@ -2,6 +2,7 @@
 
 # Compiled output
 /dist
+/dist-ssr
 /tmp
 /out-tsc
 /bazel-out

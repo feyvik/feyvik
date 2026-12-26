@@ -1,7 +1,7 @@
 /** @format */
 
 import { Link } from "react-router-dom";
-import FeatherIcon from "feather-icons-react";
+import FeatherIcon from "./FeatherIcon";
 
 type Props = {
   eyebrow: string;

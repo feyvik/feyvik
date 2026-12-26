@@ -1,6 +1,6 @@
 /** @format */
 
-import FeatherIcon from "feather-icons-react";
+import FeatherIcon from "../FeatherIcon";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import { EMAIL, SOCIALS } from "../../data/profile";
 import img from "../../assets/web/contact-avatar.jpg";

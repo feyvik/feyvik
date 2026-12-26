@@ -18,7 +18,6 @@ type SectionsProps = {
 
 const Home = ({ aboutRef, projectRef, contactRef }: SectionsProps) => {
   const location = useLocation();
-
   useEffect(() => {
     const scrollTo = (location.state as { scrollTo?: string } | null)?.scrollTo;
     if (!scrollTo) return;

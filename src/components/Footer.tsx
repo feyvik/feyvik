@@ -2,6 +2,8 @@
 
 import { Link } from "react-router-dom";
 import { EMAIL, SOCIALS } from "../data/profile";
+import logoWhite from "../assets/web/logo-white.avif";
+
 
 const Footer = () => (
   <footer className="site-footer">
@@ -9,7 +11,9 @@ const Footer = () => (
       <div className="site-footer__top">
         <div className="site-footer__brand">
           <p className="site-footer__wordmark">
-            Feyvik<span>.</span>
+            <Link to="/" className="site-header__logo" aria-label="Feyvik, home">
+              <img src={logoWhite} alt="Feyvik" width={320} height={52} />
+            </Link>
           </p>
           <p>
             Frontend engineer (React & Angular) and educator — building for the
@@ -41,7 +45,7 @@ const Footer = () => (
       </div>
 
       <div className="site-footer__bottom">
-        <p>© {new Date().getFullYear()} Favour Vivian · Feyvik</p>
+        <p suppressHydrationWarning>© {new Date().getFullYear()} Favour Vivian · Feyvik</p>
         <p>React · Angular · Community</p>
       </div>
     </div>

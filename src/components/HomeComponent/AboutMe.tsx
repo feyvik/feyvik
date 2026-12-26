@@ -2,9 +2,10 @@
 
 import styled from "styled-components";
 import { Link } from "react-router";
-import { ArrowRight } from "feather-icons-react";
+import FeatherIcon from "../FeatherIcon";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
-import img from "../../assets/web/about-portrait.jpg";
+import img from "../../assets/web/about-portrait.avif";
+import imgSmall from "../../assets/web/about-portrait-small.avif";
 
 const AboutWrapper = styled.section`
   padding: clamp(5rem, 10vw, 8rem) 6vw;
@@ -182,7 +183,13 @@ const AboutMe = ({ aboutRef }: SectionsProps) => {
       <div ref={animRef} className="animate-on-scroll">
         <div className="about-grid">
           <figure className="portrait">
-            <img src={img} alt="Favour Vivian" loading="lazy" />
+            <img
+              src={img}
+              srcSet={`${imgSmall} 620w, ${img} 960w`}
+              sizes="(max-width: 860px) 350px, 440px"
+              alt="Favour Vivian"
+              loading="lazy"
+            />
             <figcaption className="badge">
               <span aria-hidden="true" />
               Founder, FLE Tribe
@@ -220,13 +227,15 @@ const AboutMe = ({ aboutRef }: SectionsProps) => {
                 <div className="lbl">Secondary Framework</div>
               </div>
               <div className="stat">
-                <div className="num">∞</div>
+                <div className="num" style={{ fontFamily: "system-ui" }}>
+                  ∞
+                </div>
                 <div className="lbl">Always Learning</div>
               </div>
             </div>
 
             <Link to="/profile" className="read-link">
-              Read my full profile <ArrowRight size={15} />
+              Read my full profile <FeatherIcon icon="arrow-right" size={15} />
             </Link>
           </div>
         </div>

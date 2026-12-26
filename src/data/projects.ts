@@ -1,16 +1,16 @@
 /** @format */
-import img1 from "../assets/web/project-1.jpg";
-import img2 from "../assets/web/project-2.jpg";
-import img3 from "../assets/web/project-3.png";
-import img4 from "../assets/web/project-4.jpg";
-import img5 from "../assets/web/project-5.jpg";
-import img6 from "../assets/web/project-6.jpg";
-import img7 from "../assets/web/project-7.jpg";
-import img8 from "../assets/web/project-8.jpg";
-import img9 from "../assets/web/project-9.jpg";
-import img10 from "../assets/web/project-16.jpg";
-import img11 from "../assets/web/project-17.jpg";
-import img12 from "../assets/web/project-GrowNaija.jpg";
+import img1 from "../assets/web/project-1.avif";
+import img2 from "../assets/web/project-2.avif";
+import img3 from "../assets/web/project-3.avif";
+import img4 from "../assets/web/project-4.avif";
+import img5 from "../assets/web/project-5.avif";
+import img6 from "../assets/web/project-6.avif";
+import img7 from "../assets/web/project-7.avif";
+import img8 from "../assets/web/project-8.avif";
+import img9 from "../assets/web/project-9.avif";
+import img10 from "../assets/web/project-16.avif";
+import img11 from "../assets/web/project-17.avif";
+import img12 from "../assets/web/project-GrowNaija.avif";
 
 export type Project = {
   id: number;

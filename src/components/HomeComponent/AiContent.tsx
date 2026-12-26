@@ -1,7 +1,7 @@
 /** @format */
 
 import { useState } from "react";
-import FeatherIcon from "feather-icons-react";
+import FeatherIcon from "../FeatherIcon";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import { AI_DOCUMENTS, AI_POSTS, AI_VIDEOS } from "../../data/aiContent";
 

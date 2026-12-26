@@ -1,7 +1,8 @@
 /** @format */
 
 import { Link } from "react-router-dom";
-import img from "../assets/KELV2726.jpg";
+import img from "../assets/web/profile.avif";
+import imgSmall from "../assets/web/profile-small.avif";
 
 const INTRO = [
   "I've spent the past few years building for the web as a frontend developer, turning designs and ideas into functional, user-friendly digital experiences. Along the way, I've developed an interest in something beyond writing code: understanding how design shapes the way people experience a product, and how visual identity makes a brand memorable.",
@@ -67,7 +68,11 @@ export default function AboutHero() {
           <div className="w-44 h-44 md:w-60 md:h-60 rounded-full overflow-hidden bg-secondary border-4 border-accent/40 shadow-xl flex-shrink-0">
             <img
               src={img}
+              srcSet={`${imgSmall} 320w, ${img} 480w`}
+              sizes="(max-width: 767px) 176px, 240px"
               alt="Favour Vivian"
+              width={480}
+              height={640}
               className="w-full h-full object-cover object-top"
             />
           </div>

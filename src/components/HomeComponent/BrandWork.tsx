@@ -1,7 +1,7 @@
 /** @format */
 
 import { Link } from "react-router-dom";
-import FeatherIcon from "feather-icons-react";
+import FeatherIcon from "../FeatherIcon";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import BrandCard from "../BrandCard";
 import { BRANDS } from "../../data/brands";

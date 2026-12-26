@@ -1,8 +1,9 @@
 /** @format */
 
 import { useNavigate } from "react-router-dom";
-import FeatherIcon from "feather-icons-react";
-import img from "../../assets/KELV2738.jpg";
+import FeatherIcon from "../FeatherIcon";
+import img from "../../assets/web/hero.avif";
+import imgSmall from "../../assets/web/hero-small.avif";
 
 const Hero = () => {
   const navigate = useNavigate();
@@ -45,9 +46,11 @@ const Hero = () => {
           <div className="hero__photo">
             <img
               src={img}
+              srcSet={`${imgSmall} 560w, ${img} 960w`}
+              sizes="(max-width: 600px) 300px, 480px"
               alt="Favour Vivian"
-              width={1200}
-              height={1600}
+              width={800}
+              height={1067}
               fetchPriority="high"
             />
           </div>
