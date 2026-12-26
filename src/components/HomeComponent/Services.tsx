@@ -13,7 +13,7 @@ export default function Services() {
         <div className="section-head center">
           <span className="eyebrow center">How we can work together</span>
           <h2>
-            Ways to <em>engage</em>
+            Ways to <em>engage.</em>
           </h2>
         </div>
 

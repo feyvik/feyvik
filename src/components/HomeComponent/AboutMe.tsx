@@ -17,8 +17,23 @@ const AboutWrapper = styled.section`
     max-width: 1100px;
     margin: 0 auto;
 
+    /* text column outgrows the portrait here, so pin the portrait to the top */
+    @media (max-width: 1100px) {
+      align-items: start;
+
+      .portrait {
+        position: sticky;
+        top: 120px;
+      }
+    }
+
     @media (max-width: 860px) {
       grid-template-columns: 1fr;
+
+      .portrait {
+        position: relative;
+        top: auto;
+      }
     }
   }
 
@@ -87,18 +102,6 @@ const AboutWrapper = styled.section`
     margin-bottom: 1rem;
   }
 
-  h2 {
-    margin-bottom: 1.75rem;
-
-    em {
-      color: var(--primary-title);
-
-      &::after {
-        display: none;
-      }
-    }
-  }
-
   p {
     font-size: 1.02rem;
     line-height: 1.8;
@@ -113,14 +116,15 @@ const AboutWrapper = styled.section`
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     margin-top: 2.25rem;
-    border-top: 1.5px solid var(--text);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
 
     @media (max-width: 480px) {
       grid-template-columns: 1fr;
     }
 
     .stat {
-      padding: 1.1rem 1rem 0 0;
+      padding: 1.1rem 1rem 1rem 0;
 
       & + .stat {
         padding-left: 1rem;
@@ -187,9 +191,8 @@ const AboutMe = ({ aboutRef }: SectionsProps) => {
 
           <div>
             <span className="section-tag">// about_me</span>
-            <h2>
-              I build interfaces that work - and <br />
-              <em>looks the part.</em>
+            <h2 className="mb-2">
+              I build interfaces that work - and <em>looks the part.</em>
             </h2>
 
             <p>

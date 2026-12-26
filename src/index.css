@@ -3,14 +3,6 @@
 @config "../tailwind.config.ts";
 @import "tailwindcss";
 
-/* ───────────────────────── Design tokens ─────────────────────────
-   Brand
-     primary   #00abb6  teal   → actions, links, highlights
-     secondary #0b0b0b  black  → headings, text, dark bands
-     accent    #c5a66b  gold   → small details: labels, rules, dates
-   Use teal for what people click, black for what they read,
-   gold sparingly, as a finishing touch.
-   ─────────────────────────────────────────────────────────────── */
 :root {
   /* primary: teal */
   --primary: #00abb6;

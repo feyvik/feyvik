@@ -43,16 +43,6 @@ const ProjectWrapper = styled.section`
         margin-bottom: 0.75rem;
         display: block;
       }
-      h2 {
-        margin: 0;
-        em {
-          font-style: italic;
-          color: var(--primary-title);
-          &::after {
-            display: none;
-          }
-        }
-      }
     }
 
     .view-all {
@@ -137,7 +127,7 @@ const ProjectWrapper = styled.section`
 
   .project__num {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.90rem;
     color: var(--accent-ink);
     margin-right: 0.6rem;
   }
@@ -211,7 +201,7 @@ const ProjectWrapper = styled.section`
       padding: 0.35rem 0.875rem;
       border-radius: 4px;
       border: 1px solid var(--border);
-      color: var(--text-2);
+      color: var(--accent-ink);
       background: var(--bg-alt);
       transition:
         border-color 0.2s ease,

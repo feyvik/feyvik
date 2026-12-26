@@ -1,8 +1,7 @@
 /** @format */
-// Screenshots are web-sized copies (max 1200px) of the originals in assets/project.
 import img1 from "../assets/web/project-1.jpg";
 import img2 from "../assets/web/project-2.jpg";
-import img3 from "../assets/web/project-3.jpg";
+import img3 from "../assets/web/project-3.png";
 import img4 from "../assets/web/project-4.jpg";
 import img5 from "../assets/web/project-5.jpg";
 import img6 from "../assets/web/project-6.jpg";
