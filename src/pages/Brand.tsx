@@ -20,9 +20,10 @@ export default function Brand() {
 
       <section className="section">
         <div className="container-x">
+          <h2 className="sr-only">All brands</h2>
           <div className="brand-grid">
             {BRANDS.map((brand) => (
-              <BrandCard key={brand.slug} brand={brand} />
+              <BrandCard key={brand.slug} brand={brand} loading="eager" />
             ))}
           </div>
         </div>

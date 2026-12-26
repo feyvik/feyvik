@@ -1044,7 +1044,7 @@ color: #000000;
   gap: 1rem;
   padding-top: 1.75rem;
   font-size: 0.82rem;
-  color: rgba(238, 245, 245, 0.45);
+  color: rgba(238, 245, 245, 0.6);
 }
 @media (max-width: 720px) {
   .site-footer__top {

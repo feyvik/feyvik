@@ -1,7 +1,7 @@
 /** @format */
 
 import { Link, Navigate, useParams } from "react-router-dom";
-import FeatherIcon from "feather-icons-react";
+import FeatherIcon from "../components/FeatherIcon";
 import { BRANDS } from "../data/brands";
 
 export default function BrandDetail() {
@@ -29,12 +29,15 @@ export default function BrandDetail() {
 
         <div className="brand-detail__grid">
           <div className="brand-detail__images">
-            {brand.images.map((src, i) => (
+            {brand.images.map((image, i) => (
               <img
-                key={src}
-                src={src}
+                key={image.large}
+                src={image.large}
+                srcSet={`${image.small} 660w, ${image.large} 1080w`}
+                sizes="(max-width: 900px) 90vw, 640px"
                 alt={`${brand.name} brand image ${i + 1}`}
                 loading={i === 0 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : "auto"}
                 decoding="async"
               />
             ))}

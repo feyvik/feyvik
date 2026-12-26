@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import FeatherIcon from "feather-icons-react";
-import logoBlack from "../assets/FEYVIK-LOGO-BLACK.png";
-import logoWhite from "../assets/FEYVIK-LOGO-WHITE.png";
+import FeatherIcon from "./FeatherIcon";
+import logoBlack from "../assets/web/logo-black.avif";
+import logoWhite from "../assets/web/logo-white.avif";
 
 type HeaderProps = {
   aboutRef: React.RefObject<HTMLDivElement | null>;
@@ -17,9 +17,7 @@ type Section = "about" | "projects" | "contact";
 const Header = ({ aboutRef, projectRef, contactRef }: HeaderProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState(() =>
-    document.documentElement.classList.contains("dark"),
-  );
+  const [isDark, setIsDark] = useState(true);
   const navigate = useNavigate();
 
   const toggleTheme = () => {
@@ -41,6 +39,11 @@ const Header = ({ aboutRef, projectRef, contactRef }: HeaderProps) => {
     if (el) el.scrollIntoView({ behavior: "smooth" });
     else navigate("/", { state: { scrollTo: section } });
   };
+
+  // Pages are built in dark mode, so check the visitor's saved theme on load.
+  useEffect(() => {
+    setIsDark(document.documentElement.classList.contains("dark"));
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 24);
@@ -95,7 +98,12 @@ const Header = ({ aboutRef, projectRef, contactRef }: HeaderProps) => {
       <header className={`site-header ${isScrolled ? "is-scrolled" : ""}`}>
         <div className="container-x site-header__inner">
           <Link to="/" className="site-header__logo" aria-label="Feyvik, home">
-            <img src={isDark ? logoWhite : logoBlack} alt="Feyvik" />
+            <img
+              src={isDark ? logoWhite : logoBlack}
+              alt="Feyvik"
+              width={320}
+              height={52}
+            />
           </Link>
 
           <nav aria-label="Main">

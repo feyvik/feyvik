@@ -14,9 +14,9 @@ const config: Config = {
         ink: "#0B0B0B",
       },
       fontFamily: {
-        heading: ["Bricolage Grotesque", "sans-serif"],
-        body: ["Geist", "sans-serif"],
-        mono: ["Geist Mono", "monospace"],
+        heading: ["Bricolage Grotesque Variable", "sans-serif"],
+        body: ["Geist Variable", "sans-serif"],
+        mono: ["Geist Mono Variable", "monospace"],
       },
     },
   },

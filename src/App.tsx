@@ -1,15 +1,14 @@
 /** @format */
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Home from "./pages/Home";
+import About from "./pages/About";
+import Projects from "./pages/Projects";
+import Brand from "./pages/Brand";
+import BrandDetail from "./pages/BrandDetail";
 import Footer from "./components/Footer";
-
-// Inner pages load only when someone visits them.
-const About = lazy(() => import("./pages/About"));
-const Projects = lazy(() => import("./pages/Projects"));
-const Brand = lazy(() => import("./pages/Brand"));
-const BrandDetail = lazy(() => import("./pages/BrandDetail"));
+import { PAGES } from "./data/pages";
 
 function ScrollToTop() {
   const { pathname, state } = useLocation();
@@ -19,6 +18,19 @@ function ScrollToTop() {
     if ((state as { scrollTo?: string } | null)?.scrollTo) return;
     window.scrollTo(0, 0);
   }, [pathname, state]);
+  return null;
+}
+
+// Updates the browser title and description when the page changes.
+function PageMeta() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const page = PAGES[pathname] ?? PAGES["/"];
+    document.title = page.title;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", page.description);
+  }, [pathname]);
   return null;
 }
 
@@ -33,30 +45,29 @@ function App() {
         Skip to content
       </a>
       <ScrollToTop />
+      <PageMeta />
       <Header
         aboutRef={aboutRef}
         projectRef={projectRef}
         contactRef={contactRef}
       />
-      <Suspense fallback={null}>
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <Home
-                aboutRef={aboutRef}
-                projectRef={projectRef}
-                contactRef={contactRef}
-              />
-            }
-          />
-          <Route path="/profile" element={<About />} />
-          <Route path="/work" element={<Projects />} />
-          <Route path="/brand" element={<Brand />} />
-          <Route path="/brand/:slug" element={<BrandDetail />} />
-          <Route path="/design" element={<Navigate to="/work" replace />} />
-        </Routes>
-      </Suspense>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <Home
+              aboutRef={aboutRef}
+              projectRef={projectRef}
+              contactRef={contactRef}
+            />
+          }
+        />
+        <Route path="/profile" element={<About />} />
+        <Route path="/work" element={<Projects />} />
+        <Route path="/brand" element={<Brand />} />
+        <Route path="/brand/:slug" element={<BrandDetail />} />
+        <Route path="/design" element={<Navigate to="/work" replace />} />
+      </Routes>
       <Footer />
     </div>
   );

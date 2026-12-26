@@ -3,10 +3,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 import { PROJECTS, type Project } from "../data/projects";
-import FeatherIcon, { ArrowRight } from "feather-icons-react";
+import FeatherIcon from "./FeatherIcon";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import AvatarTag from "./AvatarTag";
-import avatarImg from "../assets/KELV2726.jpg";
+import avatarImg from "../assets/web/avatar.avif";
 
 const STACK = [
   "React",
@@ -244,7 +244,7 @@ const HomeProject = ({ projectRef, projectNumber }: SectionsProps) => {
           </div>
           {hasMore && (
             <Link to="/work" className="view-all">
-              View all {PROJECTS.length} projects <ArrowRight size={14} />
+              View all {PROJECTS.length} projects <FeatherIcon icon="arrow-right" size={14} />
             </Link>
           )}
         </div>
@@ -255,7 +255,6 @@ const HomeProject = ({ projectRef, projectNumber }: SectionsProps) => {
               key={project.id}
               type="button"
               className="project"
-              aria-label={`View ${project.name} details`}
               onClick={() => setSelected(project)}
             >
               <div className="project__img">
@@ -269,7 +268,7 @@ const HomeProject = ({ projectRef, projectNumber }: SectionsProps) => {
                   <span className="project__title">{project.name}</span>
                 </span>
                 <span className="project__cta" aria-hidden="true">
-                  View <ArrowRight size={13} />
+                  View <FeatherIcon icon="arrow-right" size={13} />
                 </span>
               </div>
             </button>
