@@ -14,7 +14,7 @@ const Hero = () => {
       <div className="container-x hero__grid">
         <div className="hero__copy">
           <span className="eyebrow hero-enter">
-            Frontend Engineer · React & Angular · Educator
+            Frontend Engineer
           </span>
 
           <h1 className="hero-enter hero-enter-delay-1">

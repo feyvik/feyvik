@@ -6,7 +6,7 @@ const Wrapper = styled.div`
     font-family: var(--font-mono);
     font-size: 0.7rem;
     font-weight: 500;
-    color: var(--primary-ink);
+    color: var(--accent-ink);
     letter-spacing: 0.05em;
     display: block;
   }
@@ -45,7 +45,7 @@ type AvatarTagProps = {
 
 const AvatarTag = ({ src, alt = "", tag, className }: AvatarTagProps) => (
   <Wrapper className={`flex items-center gap-5 ${className ?? ""}`}>
-    <div className="avatar-frame shadow-2xl rounded-full bg-secondary border-4 border-secondary/10">
+    <div className="avatar-frame shadow-2xl rounded-full bg-secondary border-2 border-accent/40">
       <img src={src} alt={alt} loading="lazy" />
     </div>
     <span className="section-tag">{tag}</span>

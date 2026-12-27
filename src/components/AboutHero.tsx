@@ -65,7 +65,7 @@ export default function AboutHero() {
         </Link>
 
         <div className="flex flex-col md:flex-row items-center md:items-center gap-8 md:gap-12 text-center md:text-left">
-          <div className="w-44 h-44 md:w-60 md:h-60 rounded-full overflow-hidden bg-secondary border-4 border-accent/40 shadow-xl flex-shrink-0">
+          <div className="w-44 h-44 md:w-60 md:h-60 rounded-full overflow-hidden bg-secondary border-2 border-accent/40 shadow-xl flex-shrink-0">
             <img
               src={img}
               srcSet={`${imgSmall} 320w, ${img} 480w`}

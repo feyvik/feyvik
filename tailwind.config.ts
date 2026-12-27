@@ -10,8 +10,8 @@ const config: Config = {
       colors: {
         primary: "#00ABB6",
         secondary: "#0B0B0B",
-        accent: "#C5A66B",
-        ink: "#0B0B0B",
+        accent: "#F72B26",
+        ink: "#6e2524",
       },
       fontFamily: {
         heading: ["Bricolage Grotesque Variable", "sans-serif"],
