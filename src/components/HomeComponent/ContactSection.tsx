@@ -51,7 +51,7 @@ export default function ContactSection({ contactRef }: SectionsProps) {
           </p>
 
           <div className="contact__person">
-            <img src={img} alt="" width={56} height={56} loading="lazy" />
+            <img src={img} alt="" width={56} height={56} className="border-2 border-accent/40" loading="lazy" />
             <div>
               <p className="contact__small">Or email me directly</p>
               <a className="contact__email" href={`mailto:${EMAIL}`}>

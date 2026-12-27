@@ -17,21 +17,21 @@
   --secondary-2: #1a1a1a; /* raised surface on black */
   --on-secondary: #f5f3ee;
 
-  /* accent: gold */
+  /* accent: red */
   --accent: #F72B26;
-  --accent-hover: #cd6867;
-  --accent-ink: #6e2524; /* gold for small text on light backgrounds (AA) */
-  --accent-soft: rgba(197, 166, 107, 0.16);
+  --accent-hover: #ff5a55;
+  --accent-ink: #c01f1b; /* darker red for small text on light backgrounds (AA) */
+  --accent-soft: rgba(247, 43, 38, 0.12);
 
   /* neutrals */
   --bg: #faf8f4; /* warm paper */
-  --bg-alt: #f2eee6;
+  --bg-alt: #f3eaea;
   --card: #ffffff;
   --ink: var(--secondary); /* dark bands */
   --ink-2: var(--secondary-2);
   --text: #111111;
   --text-2: #4a4946;
-  --text-3: #6e6c66;
+  --text-3: #6a6862;
   --border: rgba(11, 11, 11, 0.1);
   --border-strong: rgba(11, 11, 11, 0.2);
   --shadow: 0 1px 2px rgba(11, 11, 11, 0.04), 0 12px 32px rgba(11, 11, 11, 0.07);
@@ -159,7 +159,7 @@ h2 em {
   isolation: isolate;
   white-space: nowrap;
 }
-/* gold hand-drawn underline under accent words */
+/* red hand-drawn underline under accent words */
 h1 em::after,
 h2 em::after {
   content: "";
@@ -214,7 +214,7 @@ h2 em::after {
   --border: rgba(255, 255, 255, 0.1);
   --primary-ink: #3fd0d9;
   --primary-title: var(--primary);
-  --accent-ink: #d9bf8b;
+  --accent-ink: #ff5a55;
 }
 
 .eyebrow {
@@ -307,13 +307,13 @@ h2 em::after {
   border-color: var(--primary);
   color: var(--primary-ink);
 }
-.btn-gold {
+.btn-accent {
   background: var(--accent);
   color: var(--secondary);
 }
-.btn-gold:hover {
+.btn-accent:hover {
   background: var(--accent-hover);
-  box-shadow: 0 10px 28px rgba(197, 166, 107, 0.35);
+  box-shadow: 0 10px 28px rgba(247, 43, 38, 0.3);
 }
 .btn-sm {
   padding: 0.6rem 1.15rem;
@@ -354,7 +354,7 @@ h2 em::after {
   background: var(--primary-soft);
   border-color: transparent;
 }
-.chip-gold {
+.chip-accent {
   color: var(--accent-ink);
   background: var(--accent-soft);
   border-color: transparent;

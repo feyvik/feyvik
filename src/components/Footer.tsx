@@ -11,7 +11,7 @@ const Footer = () => (
       <div className="site-footer__top">
         <div className="site-footer__brand">
           <p className="site-footer__wordmark">
-            <Link to="/" className="site-header__logo" aria-label="Feyvik, home">
+            <Link to="/" className="site-header__logon" aria-label="Feyvik, home">
               <img src={logoWhite} alt="Feyvik" width={320} height={52} />
             </Link>
           </p>

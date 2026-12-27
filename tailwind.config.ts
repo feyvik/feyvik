@@ -11,7 +11,7 @@ const config: Config = {
         primary: "#00ABB6",
         secondary: "#0B0B0B",
         accent: "#F72B26",
-        ink: "#6e2524",
+        ink: "#c01f1b",
       },
       fontFamily: {
         heading: ["Bricolage Grotesque Variable", "sans-serif"],
